@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="AI热点每小时更新，找选题不用刷一天：66条AI新闻、24条人物动态、18条中文配音测评视频和大模型评分榜，一页看完。">
+<meta name="keywords" content="AI热点,人工智能新闻,AI选题,大模型,AI测评,DeepSeek,ChatGPT,智能体">
+<link rel="canonical" href="https://gicp.fun/s/fdjak4/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="热点趋势汇总">
+<meta property="og:title" content="AI热点每小时更新，找选题不用刷一天｜热点趋势汇总">
+<meta property="og:description" content="66条AI新闻＋24条人物动态＋18条测评视频＋评分榜，每小时更新，一页看完今天AI圈发生了什么。">
+<meta property="og:url" content="https://gicp.fun/s/fdjak4/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI热点每小时更新，找选题不用刷一天｜热点趋势汇总">
+<meta name="twitter:description" content="66条AI新闻＋24条人物动态＋18条测评视频＋评分榜，每小时更新，一页看完。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d9bf0'/%3E%3Cpath d='M18 44 L34 28 L42 36 L50 20' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>AI热点每小时更新，找选题不用刷一天｜热点趋势汇总</title>
+<style>
+/* 热点趋势汇总 V3 大改 2026-12-28：头条信息流 x X 精致感 */
+:root{--blue:#1d9bf0;--blue-d:#0b6cb4;--ink:#14171a;--sub:#687078;--line:#e8edf1;--bg:#f3f5f7;--card:#fff;--soft:#f2f5f8;--pink:#f91880;--amber:#f59e0b;--green:#00ba7c;--red:#f4212e;--shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -18px rgba(16,24,40,.25);--radius:18px}
+@media(prefers-color-scheme:dark){:root{--ink:#e7e9ea;--sub:#9aa7b4;--line:#2b3136;--bg:#0a0c0e;--card:#15181c;--soft:#1d2126;--blue-d:#5eb2f2;--shadow:none}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;padding-bottom:env(safe-area-inset-bottom)}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;min-height:100dvh}
+/* 顶部品牌区 */
+.top{position:relative}
+.hero{background:linear-gradient(120deg,#4f46e5 0%,#1d9bf0 55%,#06b6d4 100%);color:#fff;padding:16px 18px 14px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-46px;top:-70px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.14)}
+.hero::before{content:"";position:absolute;right:52px;bottom:-84px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.10)}
+.top-in{display:flex;align-items:center;gap:11px;position:relative;z-index:1}
+.mark{width:40px;height:40px;border-radius:12px;flex:none;color:#1d6fe0;font-weight:900;font-size:21px;display:grid;place-items:center;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.brand{font-weight:900;font-size:21px;letter-spacing:.01em;line-height:1.15}
+.brand small{display:block;font-size:11.5px;font-weight:600;opacity:.88;letter-spacing:.14em;margin-top:2px}
+.snap{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);padding:6px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+.snap .dot{width:7px;height:7px;border-radius:50%;background:#4ade80;flex:none;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+.refresh{flex:none;width:38px;height:38px;border-radius:50%;font-size:18px;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28)}
+.refresh:active{transform:rotate(90deg)}
+.stats{display:flex;gap:8px;margin-top:14px;position:relative;z-index:1}
+.stat{flex:1;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);border-radius:14px;padding:9px 12px;backdrop-filter:blur(6px)}
+.stat b{display:block;font-size:19px;line-height:1.1}
+.stat span{font-size:11.5px;opacity:.9}
+.subline{display:none}
+.hookline{position:relative;z-index:1;margin:11px 2px 0;font-size:14px;line-height:1.55;font-weight:700;text-shadow:0 1px 8px rgba(0,0,0,.18)}
+.sharebar{display:flex;gap:8px;margin-top:11px;position:relative;z-index:1}
+.sharebtn{flex:1;min-height:44px;border-radius:999px;font-weight:900;font-size:14px;background:#fff;color:#0b6cb4;box-shadow:0 8px 18px -10px rgba(0,0,0,.45)}
+.sharebtn.ghost{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:none}
+.sharebtn:active{transform:scale(.98)}
+.mustsee{margin:12px 12px 0;background:linear-gradient(120deg,rgba(79,70,229,.10),rgba(29,155,240,.10));border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 8px;box-shadow:var(--shadow)}
+.mustsee h2{margin:0 0 4px;font-size:17px;font-weight:900}
+.mustsee .ms-sub{margin:0 0 8px;color:var(--sub);font-size:12.5px}
+.ms-item{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:10px 2px;border-top:1px solid var(--line);min-height:44px}
+.ms-no{flex:none;width:24px;height:24px;border-radius:8px;background:linear-gradient(135deg,#f91880,#f4212e);color:#fff;font-weight:900;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.ms-title{font-weight:800;font-size:15px;line-height:1.45}
+.ms-who{color:var(--sub);font-size:12px;margin-top:2px}
+/* 栏目导航 */
+.tabs{position:sticky;top:0;z-index:30;display:flex;gap:4px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:8px 10px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1;padding:9px 6px;font-size:15px;color:var(--sub);font-weight:700;position:relative;min-height:42px;white-space:nowrap;border-radius:999px;transition:background .18s,color .18s}
+.tab:hover{background:var(--soft)}
+.tab.active{color:#fff;background:linear-gradient(120deg,#4f46e5,#1d9bf0);box-shadow:0 6px 14px -8px rgba(29,155,240,.8)}
+@media(max-width:520px){.tab{font-size:12.5px;padding:9px 1px}.brand{font-size:17px}.brand small{font-size:10px}.snap{font-size:10.5px;padding:5px 7px}.snap .dot{display:none}.stat{padding:8px 9px}.stat b{font-size:16px}.stat span{font-size:10.5px}.hero{padding:14px 14px 12px}.toolbar{padding:12px 12px 2px}.toggle{padding:9px 10px}}
+/* 工具栏 */
+.toolbar{display:flex;gap:8px;padding:14px 14px 2px;align-items:center}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:0 15px;min-height:44px;color:var(--sub);box-shadow:var(--shadow)}
+.search:focus-within{border-color:var(--blue)}
+.search input{border:0;background:none;outline:none;font:inherit;font-size:16px;width:100%;color:var(--ink)}
+.toggle{flex:none;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:800;font-size:13.5px;min-height:44px;box-shadow:var(--shadow)}
+.toggle[aria-pressed="true"]{background:#fff1f6;border-color:#ffc7dd;color:var(--pink)}
+@media(prefers-color-scheme:dark){.toggle[aria-pressed="true"]{background:#3a1224;border-color:#6d2143}}
+.count{display:flex;align-items:center;gap:8px;padding:12px 18px 4px;color:var(--sub);font-size:13px;font-weight:700}
+.count::before{content:"";width:4px;height:15px;border-radius:99px;background:linear-gradient(180deg,#4f46e5,#1d9bf0)}
+/* 文章卡片 */
+#cards{padding:6px 12px 4px;display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px 6px;box-shadow:var(--shadow);content-visibility:auto;contain-intrinsic-size:auto 240px;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-1px)}
+.card-top{display:flex;gap:10px;align-items:center}
+.avatar{width:38px;height:38px;border-radius:12px;flex:none;color:#fff;font-weight:900;font-size:15px;display:grid;place-items:center}
+.who{min-width:0;flex:1;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who .name{font-weight:800}
+.who .meta{color:var(--sub);font-size:13px}
+.flags{flex:none;display:flex;gap:6px;align-items:center;font-size:11.5px;font-weight:900}
+.flag-cat{color:#b45309;background:#fef3c7;border-radius:999px;padding:3px 9px}
+@media(prefers-color-scheme:dark){.flag-cat{background:#3a2a08;color:#fbbf24}}
+.flag-hot{color:#fff;background:linear-gradient(120deg,#f91880,#f4212e);border-radius:999px;padding:3px 9px}
+.card h2{font-size:18px;line-height:1.45;margin:11px 0 6px;letter-spacing:-.01em;font-weight:850}
+.summary{margin:0;color:var(--ink);opacity:.82;font-size:14.5px;line-height:1.72;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card.expanded .summary{-webkit-line-clamp:unset}
+/* 配图小缩略图锁定：禁止全宽，脸不放大 */
+.card-body{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:14px;align-items:start}
+.card-body.no-photo{grid-template-columns:minmax(0,1fr)}
+.card-text{min-width:0}
+.photo{display:block;width:150px;max-width:150px;height:94px;aspect-ratio:16/10;object-fit:cover;object-position:center 28%;border-radius:14px;border:1px solid var(--line);margin:13px 0 2px;background:var(--soft);cursor:zoom-in}
+.card.expanded .card-body{grid-template-columns:minmax(0,1fr)}
+.card.expanded .photo{width:100%;max-width:480px;height:auto;aspect-ratio:auto;object-fit:contain;max-height:420px;margin:12px auto 4px;cursor:zoom-out}
+@media(max-width:520px){.card-body{grid-template-columns:minmax(0,1fr) 112px;gap:11px}.photo{width:112px;max-width:112px;height:70px}.card h2{font-size:16.5px}}
+.hook{display:none;margin:12px 0 2px;background:linear-gradient(120deg,rgba(79,70,229,.08),rgba(29,155,240,.08));border:1px solid var(--line);border-radius:14px;padding:11px 13px;font-size:14.5px;line-height:1.65}
+.hook.open{display:block}.hook b{color:var(--blue-d)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0 2px}
+.tags button{color:var(--blue-d);background:var(--soft);border-radius:999px;font-size:12.5px;font-weight:700;padding:4px 10px}
+.src{color:var(--sub);font-size:12px;margin:8px 0 0}
+.actions{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:10px;padding-top:2px}
+.act{color:var(--sub);font-size:13px;font-weight:700;padding:8px 10px;border-radius:999px;min-height:42px}
+.act:hover{color:var(--blue-d);background:var(--soft)}
+.act.on{color:var(--pink)}.act.saved{color:var(--blue-d)}
+.empty{background:var(--card);border:1.5px dashed var(--line);border-radius:var(--radius);padding:52px 24px;text-align:center;color:var(--sub);line-height:1.8}
+.empty .big{font-size:38px;display:block;margin-bottom:8px}
+/* 栏目标题 */
+.sec-head{margin:14px 12px 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.sec-head h2{margin:0 0 5px;font-size:21px;font-weight:900}
+.sec-head p{margin:0;color:var(--sub);font-size:14px;line-height:1.65}
+/* 视频栏双列 */
+#vgrid{display:grid;grid-template-columns:1fr;gap:12px;padding:12px}
+@media(min-width:640px){#vgrid{grid-template-columns:1fr 1fr}}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow);content-visibility:auto;contain-intrinsic-size:auto 380px}
+.vcover{position:relative;border-radius:14px;overflow:hidden;background:#000}
+.review-video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.vdur{pointer-events:none;position:absolute;right:9px;bottom:9px;background:rgba(0,0,0,.78);color:#fff;font-size:12px;font-weight:800;border-radius:7px;padding:3px 8px}
+.vbadge{pointer-events:none;position:absolute;left:9px;top:9px;background:linear-gradient(120deg,#4f46e5,#1d9bf0);color:#fff;font-size:11.5px;font-weight:900;border-radius:999px;padding:4px 10px}
+.vcard h3{font-size:16px;line-height:1.45;margin:12px 2px 4px;font-weight:850}
+.vmeta{color:var(--sub);font-size:12.5px;margin:0 2px}
+.vsum{font-size:14px;line-height:1.68;margin:8px 2px 0;opacity:.85;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vcard.open .vsum{-webkit-line-clamp:unset}
+.vdetail{display:none}.vcard.open .vdetail{display:block}
+.points{margin:12px 0 0;padding:12px 14px 12px 32px;background:var(--soft);border-radius:14px;font-size:14px;line-height:1.75}
+.verdict{margin-top:10px;background:linear-gradient(120deg,rgba(0,186,124,.10),rgba(29,155,240,.08));border-radius:14px;padding:11px 14px;font-size:14px;line-height:1.65}
+.verdict b{color:#15803d}@media(prefers-color-scheme:dark){.verdict b{color:#4ade80}}
+.vexpand{margin-top:12px;width:100%;background:var(--soft);color:var(--blue-d);font-weight:900;border-radius:999px;padding:11px 18px;min-height:44px;font-size:14px}
+.vcard.open .vexpand{background:linear-gradient(120deg,#4f46e5,#1d9bf0);color:#fff}
+/* 评分榜 */
+.scores{margin:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:8px 18px 18px;box-shadow:var(--shadow)}
+.rank-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:11px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.rank-row:last-of-type{border-bottom:0}
+.rank-no{width:30px;height:30px;border-radius:10px;font-weight:900;color:var(--sub);background:var(--soft);display:grid;place-items:center;font-size:14px}
+.rank-no.r1{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#fff}
+.rank-no.r2{background:linear-gradient(135deg,#cbd5e1,#94a3b8);color:#fff}
+.rank-no.r3{background:linear-gradient(135deg,#f0abfc,#c026d3);color:#fff}
+.rank-name{font-weight:800;font-size:15px;overflow-wrap:anywhere}
+.rank-co{color:var(--sub);font-size:12.5px;margin-top:2px}
+.rank-score{color:var(--blue-d);font-weight:900;font-size:14.5px;white-space:nowrap;background:var(--soft);border-radius:999px;padding:5px 11px}
+.bar{grid-column:2/4;height:6px;background:var(--soft);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#4f46e5,#1d9bf0,#06b6d4);border-radius:99px}
+footer{margin:14px 12px 28px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;color:var(--sub);font-size:12.5px;line-height:1.85;box-shadow:var(--shadow)}
+.totop{position:fixed;right:16px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:45;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#4f46e5,#1d9bf0);color:#fff;font-size:19px;box-shadow:0 10px 24px -8px rgba(29,155,240,.7)}
+.bottomnav{display:none}
+@media(max-width:640px){
+  .bottomnav{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px;box-shadow:0 16px 36px -16px rgba(16,24,40,.35);padding:6px}
+  .bottomnav button{flex:1;padding:7px 0 6px;font-size:11px;color:var(--sub);font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:50px;border-radius:16px}
+  .bottomnav .ico{font-size:18px;line-height:1}
+  .bottomnav button.active{color:#fff;background:linear-gradient(135deg,#4f46e5,#1d9bf0)}
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:#14171a;color:#fff;border-radius:999px;padding:12px 20px;font-size:14.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:50;max-width:92vw;text-align:center;box-shadow:0 14px 30px -12px rgba(0,0,0,.45)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="hero">
+      <div class="top-in">
+        <span class="mark" aria-hidden="true">↗</span>
+        <span class="brand">热点趋势汇总<small>AI HOT · 每小时更新</small></span>
+        <span class="snap"><span class="dot"></span><span id="snapTime">__SNAPSHOT__</span></span>
+        <button class="refresh" type="button" id="refreshBtn" aria-label="刷新页面">↻</button>
+      </div>
+      <div class="stats" aria-label="本轮内容数量">
+        <div class="stat"><b>66</b><span>条AI新闻</span></div>
+        <div class="stat"><b>24</b><span>条人物动态</span></div>
+        <div class="stat"><b>18</b><span>条测评视频</span></div>
+        <div class="stat"><b id="busuanzi_page_pv">104</b><span>总浏览量</span></div>
+      </div>
+      <p class="hookline">找AI选题不用刷一天——这一页每小时替你刷完，收藏起来每天打开看。</p>
+      <div class="sharebar">
+        <button class="sharebtn" type="button" id="shareBtn">↗ 分享给朋友</button>
+        <button class="sharebtn ghost" type="button" id="copyLinkBtn">⧉ 复制链接</button>
+      </div>
+      <div class="subline">每小时更新 · <b>66条AI新闻</b> · AI发展趋势 · <b>人物动态24条</b> · <b>18条测评视频</b> · 评分榜</div>
+    </div>
+    <nav class="tabs" aria-label="栏目">
+      <button class="tab active" type="button" data-tab="all">为你推荐</button>
+      <button class="tab" type="button" data-tab="ai">AI频道</button>
+      <button class="tab" type="button" data-tab="trend">AI发展趋势</button>
+      <button class="tab" type="button" data-tab="figures">人物动态</button>
+      <button class="tab" type="button" data-tab="video">测评视频</button>
+      <button class="tab" type="button" data-tab="scores">AI评分</button>
+    </nav>
+  </header>
+
+  <!-- 栏目隔离：每栏只显示本栏内容，切栏回顶部；视频栏只放视频，评分栏只放评分榜，非推荐栏隐藏页脚。 -->
+  <div class="toolbar" id="toolbar">
+    <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="搜关键词：DeepSeek / 开源 / 智能体…" aria-label="搜索热点"></label>
+    <button class="toggle" id="hotToggle" type="button" aria-pressed="false">🔥 爆款</button>
+    <button class="toggle" id="savedToggle" type="button" aria-pressed="false">🔖 收藏</button>
+  </div>
+  <p class="count" id="countline" role="status"></p>
+  <main>
+    <section class="mustsee" id="mustsee" aria-label="今日必看"><h2>🔥 今日必看</h2><p class="ms-sub">先看这3条，再往下刷完整信息流。</p><div id="mustList"></div></section>
+    <section id="cards" aria-live="polite"></section>
+    <section id="videos" aria-label="AI测评视频" hidden>
+      <div class="sec-head"><h2>▶ AI测评视频</h2><p>18条中文配音测评，点播放本页直接看、有声音，不跳转。</p></div>
+      <div id="vgrid"></div><div class="empty" id="vempty" hidden style="margin:0 12px 12px"><span class="big">▶</span>没有找到测评视频，换个关键词试试。</div>
+    </section>
+    <section id="scoresSec" aria-label="AI评分榜" hidden>
+      <div class="sec-head"><h2>🏆 AI评分榜</h2><p>主流大模型 Elo 评分，本轮快照值。</p></div>
+      <div class="scores" id="rankList"></div><div class="empty" id="sempty" hidden style="margin:0 12px 12px"><span class="big">🏆</span>没有找到这个模型，换个关键词试试。</div>
+    </section>
+  </main>
+  <footer id="pageFooter">热点趋势汇总 · 每小时更新一轮，刷新即是最新一轮。内容只保留 AI 主题，AI发展趋势单独成栏；每条标注来源，摘要为中文转述。总浏览量由第三方计数服务（不蒜子）统计，加载失败不影响阅读。<br><b>觉得有用？点上方「分享给朋友」转给同样做AI内容的人，或收藏本页——每小时更新，打开就是最新一轮。</b></footer>
+</div>
+
+<nav class="bottomnav" aria-label="底部导航">
+  <button type="button" data-tab="all" class="active"><span class="ico">⌂</span>推荐</button>
+  <button type="button" data-tab="ai"><span class="ico">✦</span>AI</button>
+  <button type="button" data-tab="trend"><span class="ico">↗</span>趋势</button>
+  <button type="button" data-tab="figures"><span class="ico">◎</span>人物</button>
+  <button type="button" data-tab="video"><span class="ico">▶</span>视频</button>
+  <button type="button" data-tab="scores"><span class="ico">🏆</span>评分</button>
+</nav>
+<button class="totop" id="toTop" type="button" aria-label="回到顶部" hidden>↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var SNAPSHOT="__SNAPSHOT__";
+var PHOTOS=__PHOTOS__;
+var ITEMS=__ITEMS__;
+var SCORES=__SCORES__;
+var REVIEW_VIDEOS=__REVIEW_VIDEOS__;
+var REVIEW_DURS=__REVIEW_DURS__;
+var REVIEWS=__REVIEWS__;
+var FIGURES=__FIGURES__;
+var state={tab:"all",hotOnly:false,savedOnly:false,query:"",liked:{},saved:{},open:{}};
+try{var p=JSON.parse(localStorage.getItem("hotapp-state")||"{}");state.liked=p.liked||{};state.saved=p.saved||{};}catch(e){}
+function persist(){try{localStorage.setItem("hotapp-state",JSON.stringify({liked:state.liked,saved:state.saved}));}catch(e){}}
+var $=function(id){return document.getElementById(id)};
+var cardsEl=$("cards"),countEl=$("countline"),toastEl=$("toast"),toastTimer=null;
+function toast(m){toastEl.textContent=m;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show")},2800)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var TAB_LABEL={all:"为你推荐",ai:"AI频道",trend:"AI发展趋势",figures:"人物动态",video:"AI测评视频",scores:"AI评分"};
+function visible(){var pool=state.tab==="figures"?FIGURES:ITEMS;return pool.filter(function(it){
+  if(state.hotOnly&&!it.hot)return false;
+  if(state.savedOnly&&!state.saved[it.id])return false;
+  if(state.tab==="ai"&&it.cat!=="ai")return false;
+  if(state.tab==="trend"&&it.cat!=="trend")return false;
+  if(state.query){var hay=(it.title+" "+it.summary+" "+it.who+" "+it.tags.join(" ")).toLowerCase();if(hay.indexOf(state.query.toLowerCase())===-1)return false}
+  return true})}
+function render(){
+  var isVideo=state.tab==="video",isScores=state.tab==="scores";
+  $("videos").hidden=!isVideo;$("scoresSec").hidden=!isScores;
+  cardsEl.hidden=isVideo||isScores;$("hotToggle").hidden=isVideo||isScores;$("savedToggle").hidden=isVideo||isScores;
+  $("pageFooter").hidden=state.tab!=="all";
+  $("mustsee").hidden=!(state.tab==="all"&&!state.query&&!state.hotOnly&&!state.savedOnly);
+  if(isVideo){var vn=0;document.querySelectorAll("[data-vcard]").forEach(function(c){var show=!state.query||c.textContent.toLowerCase().indexOf(state.query.toLowerCase())!==-1;c.hidden=!show;if(show)vn++});countEl.textContent="AI测评视频 · "+vn+"条 · 中文配音 · 本页播放";$("vempty").hidden=vn>0;return}
+  if(isScores){var sn=0;document.querySelectorAll(".rank-row").forEach(function(r){var show=!state.query||r.textContent.toLowerCase().indexOf(state.query.toLowerCase())!==-1;r.style.display=show?"":"none";if(show)sn++});countEl.textContent="AI评分 · "+sn+"个模型 · 本轮快照";$("sempty").hidden=sn>0;$("rankList").hidden=sn===0;return}
+  var list=visible();
+  countEl.textContent=TAB_LABEL[state.tab]+" · "+list.length+"条"+(state.hotOnly?"（只看爆款）":"")+(state.savedOnly?"（只看收藏）":"")+(state.query?"（“"+state.query+"”）":"");
+  if(!list.length){cardsEl.innerHTML='<div class="empty">'+(state.savedOnly?"<span class='big'>🔖</span>还没有收藏这一栏的内容，点卡片上的收藏就会出现在这里。":"<span class='big'>⌕</span>没有找到，换个关键词试试。")+'<br><button class="toggle" type="button" id="clearFilter" style="margin-top:14px">清除筛选</button></div>';$("clearFilter").addEventListener("click",function(){state.query="";state.hotOnly=false;state.savedOnly=false;$("q").value="";$("hotToggle").setAttribute("aria-pressed","false");$("savedToggle").setAttribute("aria-pressed","false");render()});return}
+  cardsEl.innerHTML=list.map(function(it){
+    var flags=(it.cat==="trend"?'<span class="flag-cat">AI发展趋势</span>':"")+(it.cat==="figures"?'<span class="flag-cat">人物动态</span>':"")+(it.hot?'<span class="flag-hot">🔥爆</span>':"");
+    return '<article class="card'+(state.open[it.id]?' expanded':'')+'" data-card="'+it.id+'"><div class="card-top">'+
+      '<div class="avatar" style="background:'+it.color+'" aria-hidden="true">'+esc(it.initial)+'</div>'+
+      '<div class="who"><span class="name">'+esc(it.who)+'</span> <span class="meta">'+esc(it.handle)+' · '+esc(it.time)+'</span></div>'+
+      '<div class="flags">'+flags+'</div></div>'+
+      '<div class="card-body'+(PHOTOS[it.photo||it.id]?"":" no-photo")+'"><div class="card-text"><h2>'+esc(it.title)+'</h2><p class="summary">'+esc(it.summary)+'</p></div>'+
+      (PHOTOS[it.photo||it.id]?'<img class="photo" data-photo="1" title="点开看大图" src="'+PHOTOS[it.photo||it.id]+'" alt="'+esc(it.title)+'配图" loading="lazy" decoding="async" width="300" height="188">':"")+'</div>'+
+      '<div class="hook'+(state.open[it.id]?" open":"")+'"><b>看点：</b>'+esc(it.hook)+'</div>'+
+      '<div class="tags">'+it.tags.map(function(t){return'<button type="button" data-tag="'+esc(t)+'">#'+esc(t)+'</button>'}).join("")+'</div>'+
+      '<p class="src">来源：'+esc(it.src)+'</p>'+
+      '<div class="actions">'+
+      '<button class="act" type="button" data-act="detail" data-id="'+it.id+'">💬 详情</button>'+
+      '<button class="act'+(state.liked[it.id]?" on":"")+'" type="button" data-act="like" data-id="'+it.id+'" aria-pressed="'+!!state.liked[it.id]+'">'+(state.liked[it.id]?"♥ 已赞":"♡ 点赞")+'</button>'+
+      '<button class="act'+(state.saved[it.id]?" saved":"")+'" type="button" data-act="save" data-id="'+it.id+'" aria-pressed="'+!!state.saved[it.id]+'">'+(state.saved[it.id]?"🔖 已收藏":"🔖 收藏")+'</button>'+
+      '<button class="act" type="button" data-act="copy" data-id="'+it.id+'">⧉ 复制</button>'+
+      '<button class="act" type="button" data-act="share" data-id="'+it.id+'">↗ 转发</button>'+
+      '</div></article>'}).join("");
+}
+var SHARE_URL="https://gicp.fun/s/fdjak4/";
+function sharePage(title,text){
+  var data={title:title,text:text+"\nAI热点每小时更新，找选题不用刷一天",url:SHARE_URL};
+  if(navigator.share){navigator.share(data).catch(function(){})}
+  else copyText(data.title+"\n"+data.text+"\n"+SHARE_URL,"链接已复制，发给朋友就能打开");
+}
+function copyText(text,msg){
+  function fb(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(msg)}catch(e){toast("复制失败，请长按文字手动复制")}document.body.removeChild(ta)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast(msg)},fb)}else fb();
+}
+cardsEl.addEventListener("click",function(e){
+  var ph=e.target.closest("[data-photo]");if(ph){ph.closest(".card").classList.toggle("expanded");return}
+  var tag=e.target.closest("[data-tag]");if(tag){state.query=tag.getAttribute("data-tag");$("q").value=state.query;render();window.scrollTo(0,0);return}
+  var btn=e.target.closest("[data-act]");if(!btn)return;
+  var id=btn.getAttribute("data-id"),it=ITEMS.concat(FIGURES).filter(function(x){return String(x.id)===id})[0];if(!it)return;
+  var act=btn.getAttribute("data-act");
+  if(act==="detail"){state.open[id]=!state.open[id];var card=btn.closest(".card");card.classList.toggle("expanded",state.open[id]);var hk=card.querySelector(".hook");if(hk)hk.classList.toggle("open",state.open[id])}
+  if(act==="like"){state.liked[id]=!state.liked[id];persist();btn.classList.toggle("on",state.liked[id]);btn.setAttribute("aria-pressed",String(state.liked[id]));btn.textContent=state.liked[id]?"♥ 已赞":"♡ 点赞"}
+  if(act==="save"){state.saved[id]=!state.saved[id];persist();toast(state.saved[id]?"已收藏":"已取消收藏");if(state.savedOnly){render()}else{btn.classList.toggle("saved",state.saved[id]);btn.setAttribute("aria-pressed",String(state.saved[id]));btn.textContent=state.saved[id]?"🔖 已收藏":"🔖 收藏"}}
+  if(act==="copy"){copyText(it.title+"\n"+it.summary+"\n看点："+it.hook+"\n来源："+it.src+"\n"+location.href.split("#")[0],"已复制摘要与链接")}
+  if(act==="share"){sharePage(it.title+"｜热点趋势汇总",it.summary)}
+});
+function setTab(tab){
+  state.tab=tab;
+  document.querySelectorAll("[data-tab]").forEach(function(t){var on=t.getAttribute("data-tab")===tab;t.classList.toggle("active",on);t.setAttribute("aria-selected",String(on))});
+  render();window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-tab]").forEach(function(t){t.addEventListener("click",function(){setTab(t.getAttribute("data-tab"))})});
+$("hotToggle").addEventListener("click",function(){state.hotOnly=!state.hotOnly;this.setAttribute("aria-pressed",String(state.hotOnly));render()});
+$("q").addEventListener("input",function(e){state.query=e.target.value.trim();render()});
+$("savedToggle").addEventListener("click",function(){state.savedOnly=!state.savedOnly;this.setAttribute("aria-pressed",String(state.savedOnly));render()});
+$("refreshBtn").addEventListener("click",function(){this.textContent="…";toast("正在刷新最新一轮…");var u=new URL(location.href);u.searchParams.set("t",Date.now());location.href=u.toString()});
+window.addEventListener("scroll",function(){$("toTop").hidden=window.scrollY<600},{passive:true});
+$("toTop").addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
+/* videos: src assigned only when the video column is first opened (fast first paint) */
+$("vgrid").innerHTML=REVIEWS.map(function(v,i){
+  return '<article class="vcard" data-vcard="'+i+'">'+
+  '<div class="vcover"><video class="review-video" controls playsinline preload="none" poster="'+(PHOTOS[v.photo]||"")+'" data-vidx="'+i+'" aria-label="'+esc(v.title)+'测评视频"></video>'+
+  '<span class="vbadge">▶ 测评视频</span><span class="vdur">'+REVIEW_DURS[i]+'秒 · 有声</span></div>'+
+  '<h3>'+esc(v.title)+'</h3><div class="vmeta">'+esc(v.channel)+' · '+esc(v.date)+' · 中文配音</div>'+
+  '<p class="vsum">'+esc(v.summary)+'</p>'+
+  '<div class="vdetail"><ul class="points">'+v.points.map(function(p){return"<li>"+esc(p)+"</li>"}).join("")+'</ul>'+
+  '<div class="verdict"><b>结论：</b>'+esc(v.verdict)+'</div></div>'+
+  '<button class="vexpand" type="button">展开要点与结论 ▾</button></article>'}).join("");
+document.querySelectorAll("video[data-vidx]").forEach(function(v){
+  function load(){if(!v.src)v.src=REVIEW_VIDEOS[+v.getAttribute("data-vidx")]}
+  v.addEventListener("pointerdown",load);v.addEventListener("focus",load);
+  v.addEventListener("play",function(){load();document.querySelectorAll("video[data-vidx]").forEach(function(o){if(o!==v&&!o.paused)o.pause()})});});
+document.querySelectorAll("[data-vcard]").forEach(function(card){
+  card.querySelector(".vexpand").addEventListener("click",function(){
+    var open=card.classList.toggle("open");this.textContent=open?"收起要点与结论 ▴":"展开要点与结论 ▾"})});
+var max=SCORES[0].score,min=SCORES[SCORES.length-1].score;
+$("rankList").innerHTML=SCORES.map(function(s,i){
+  var pct=Math.max(8,Math.min(100,Math.round((s.score-1400)/Math.max(1,max-1400)*100)));
+  return '<div class="rank-row"><div class="rank-no r'+(i+1)+'">'+(i<3?["🥇","🥈","🥉"][i]:(i+1))+'</div>'+
+  '<div><div class="rank-name">'+esc(s.name)+'</div><div class="rank-co">'+esc(s.company)+' · LMArena</div></div>'+
+  '<div class="rank-score">'+s.score.toFixed(2)+' Elo</div>'+
+  '<div class="bar" aria-hidden="true"><i style="width:'+pct+'%"></i></div></div>'}).join("")+
+  '<p class="src" style="margin-top:12px">评分口径：__SCORES_NOTE__ · '+SNAPSHOT+'</p>';
+var mustTop=ITEMS.filter(function(x){return x.hot}).concat(ITEMS).filter(function(x,i,a){return a.indexOf(x)===i}).slice(0,3);
+$("mustList").innerHTML=mustTop.map(function(it,i){
+  return '<button class="ms-item" type="button" data-must="'+it.id+'"><span class="ms-no">'+(i+1)+'</span><span><span class="ms-title">'+esc(it.title)+'</span><div class="ms-who">'+esc(it.who)+' · 点开看详情</div></span></button>'}).join("");
+$("mustList").addEventListener("click",function(e){
+  var b=e.target.closest("[data-must]");if(!b)return;
+  var id=b.getAttribute("data-must");state.open[id]=true;render();
+  var card=document.querySelector('[data-card="'+id+'"]');
+  if(card){card.scrollIntoView({behavior:"smooth",block:"start"})}});
+$("shareBtn").addEventListener("click",function(){sharePage("AI热点每小时更新，找选题不用刷一天｜热点趋势汇总","66条AI新闻＋24条人物动态＋18条测评视频，每小时更新，一页看完。")});
+$("copyLinkBtn").addEventListener("click",function(){copyText(SHARE_URL,"链接已复制，发给朋友就能打开")});
+render();
+})();
+</script>
+<script>
+/* 浏览量永不重置：默认显示104作下限，永不低于104，服务端/缓存更大才更新；同浏览器同天只加载不蒜子计数一次，刷新显示缓存；显示取缓存与服务端较大者，只累加不清零/不回退，缓存不设过期清零 */
+(function(){
+var el=document.getElementById("busuanzi_page_pv");if(!el)return;
+var d=new Date(),today=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+var cachedDate="",cachedVal="";
+try{cachedDate=localStorage.getItem("hotapp_pv_date")||"";cachedVal=localStorage.getItem("hotapp_pv_value")||""}catch(e){}
+var PV_FLOOR=104;
+var cachedNum=Math.max(PV_FLOOR,parseInt(cachedVal,10)||0);
+if(cachedDate===today){el.textContent=String(cachedNum);return}
+el.textContent=String(cachedNum);
+var s=document.createElement("script");s.async=true;
+s.src="https://cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.min.js";
+s.onerror=function(){el.textContent=String(cachedNum)};
+document.body.appendChild(s);
+var tries=0,timer=setInterval(function(){
+  tries++;var v=(el.textContent||"").trim(),serverNum=parseInt(v,10)||0;
+  /* 服务端已写入新值（与缓存显示不同，或无缓存时出现数字）才处理；取较大者，永不回退 */
+  if(serverNum&&(serverNum!==cachedNum||!cachedNum)){
+    var showNum=Math.max(cachedNum,serverNum);
+    el.textContent=String(showNum);
+    try{localStorage.setItem("hotapp_pv_date",today);localStorage.setItem("hotapp_pv_value",String(showNum))}catch(e){}
+    clearInterval(timer);
+  }else if(tries>=40){
+    clearInterval(timer);
+    /* 超时/失败/服务端返回不大于缓存：显示缓存大值，并记今日已计，避免刷新重复加载计数 */
+    el.textContent=String(cachedNum);
+    try{localStorage.setItem("hotapp_pv_date",today);localStorage.setItem("hotapp_pv_value",String(cachedNum))}catch(e){}
+  }
+},250);
+})();
+</script>
+</body>
+</html>
