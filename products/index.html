@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI热点一键变内容包｜抖音+小红书</title>
+<meta property="og:title" content="AI热点一键变内容包"><meta property="og:description" content="热点→抖音+小红书全套内容包，10秒出包"><meta property="og:type" content="website"><meta name="twitter:card" content="summary"><meta name="theme-color" content="#0b1020"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔥</text></svg>">
+<meta name="description" content="输入一个AI热点主题，一键生成抖音标题、口播、分镜、封面、小红书图文和生图生视频提示词。">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#0b1020;color:#eef2ff;line-height:1.65}
+a{color:#8ab4ff}.wrap{max-width:980px;margin:auto;padding:18px 16px 90px}
+.hero{padding:34px 22px;border-radius:26px;background:linear-gradient(135deg,#1d2b64,#5b2a86 55%,#0f766e);box-shadow:0 20px 50px #0008}
+.badge{display:inline-block;padding:4px 12px;border:1px solid #ffffff55;border-radius:999px;font-size:13px;background:#ffffff18}
+h1{font-size:clamp(30px,7vw,52px);line-height:1.12;margin:16px 0 10px}.sub{font-size:17px;color:#dbeafe;max-width:760px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.stat{background:#ffffff16;border:1px solid #ffffff2b;padding:10px 14px;border-radius:16px}
+.card{background:#131a30;border:1px solid #263154;border-radius:22px;padding:20px;margin-top:18px;box-shadow:0 12px 30px #0005}
+label{font-weight:700;display:block;margin:14px 0 7px}input,select,textarea{width:100%;font-size:16px;padding:14px;border-radius:14px;border:1px solid #35436e;background:#0d1428;color:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#7c9cff;box-shadow:0 0 0 3px #7c9cff33}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:680px){.grid{grid-template-columns:1fr}.hero{padding:26px 18px}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.chip{border:1px solid #3b4a7d;background:#182242;color:#dbeafe;border-radius:999px;padding:7px 12px;cursor:pointer}
+.btn{border:0;border-radius:15px;padding:15px 20px;font-size:17px;font-weight:800;cursor:pointer}.primary{width:100%;margin-top:20px;background:linear-gradient(90deg,#ff5a3c,#ff2e7e);color:#fff}
+.secondary{background:#23315e;color:#fff}.ghost{background:transparent;border:1px solid #3b4a7d;color:#dbeafe}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.actions .btn{flex:1;min-width:150px}
+.result{display:none}.result.show{display:block}.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:4px}.tab{white-space:nowrap;border:1px solid #3b4a7d;background:#0d1428;color:#cbd5e1;padding:9px 15px;border-radius:999px;cursor:pointer}.tab.active{background:#315efb;color:#fff;border-color:#315efb}
+.panel{display:none;white-space:pre-wrap;background:#0d1428;border:1px solid #263154;border-radius:16px;padding:18px;margin-top:14px;word-break:break-word}.panel.active{display:block}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:680px){.price{grid-template-columns:1fr}}
+.plan{border:1px solid #35436e;border-radius:18px;padding:18px;background:#0d1428}.plan.hot{border-color:#ff5a3c}.money{font-size:34px;font-weight:900}.muted{color:#a8b3cf;font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#fff;color:#111;padding:12px 18px;border-radius:999px;font-weight:700;transition:.25s;z-index:9}.toast.show{transform:translate(-50%,0)}
+footer{text-align:center;color:#93a4c7;padding:30px 10px}.small{font-size:13px;color:#93a4c7}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section class="hero">
+<span class="badge">🔥 免费版 · 每天找选题不用刷一天</span>
+<h1>AI热点一键变<br>抖音 + 小红书内容包</h1>
+<p class="sub">输入一个热点主题，立刻拿到3个抖音标题、30秒口播、分镜、封面文案、标签首评、小红书图文，以及生图、生视频提示词。改几个字，就能开拍。</p>
+<div class="stats"><div class="stat">⚡ 10秒出包</div><div class="stat">🎬 抖音全套</div><div class="stat">📕 小红书全套</div><div class="stat">🎨 双提示词</div></div>
+</section>
+
+<section class="card">
+<h2>1. 输入热点</h2>
+<label for="topic">热点主题 / 标题 / 一句话</label>
+<input id="topic" value="Gemini 4代码被复制，谷歌确认测试云被入侵" placeholder="例如：小米把机器人大脑开源了">
+<div class="chips" id="examples"></div>
+<div class="grid">
+<div><label for="track">赛道</label><select id="track"><option>AI热点</option><option>AI工具</option><option>机器人</option><option>电商带货</option><option>本地生活</option><option>职场效率</option><option>副业赚钱</option></select></div>
+<div><label for="tone">语气</label><select id="tone"><option value="surprise">惊讶但不夸大</option><option value="plain">说人话讲清楚</option><option value="question">提问引发讨论</option><option value="warning">提醒避坑</option></select></div>
+</div>
+<label for="fact">已知事实（可选，写清边界更可信）</label>
+<textarea id="fact" rows="3" placeholder="例如：官方确认了什么、没确认什么、普通人要注意什么">官方确认测试环境被入侵、代码被复制；没发现用户数据被访问；是否包含权重未披露。</textarea>
+<button class="btn primary" onclick="generate()">一键生成内容包</button>
+<p class="small">免费版生成基础内容包。发布前请核对事实，不夸大、不承诺涨粉变现；涉及AI生成画面时按平台要求声明。</p>
+</section>
+
+<section class="card result" id="result">
+<h2>2. 你的内容包</h2>
+<div class="tabs">
+<button class="tab active" data-tab="douyin">🎬 抖音</button>
+<button class="tab" data-tab="xhs">📕 小红书</button>
+<button class="tab" data-tab="prompt">🎨 提示词</button>
+<button class="tab" data-tab="all">📦 全部</button>
+</div>
+<div class="panel active" id="douyin"></div>
+<div class="panel" id="xhs"></div>
+<div class="panel" id="prompt"></div>
+<div class="panel" id="all"></div>
+<div class="actions">
+<button class="btn secondary" onclick="copyCurrent()">复制当前</button>
+<button class="btn secondary" onclick="copyAll()">复制全部</button>
+<button class="btn ghost" onclick="downloadTxt()">下载 TXT</button>
+</div>
+</section>
+
+<section class="card">
+<h2>没选题？先看每小时热点</h2>
+<p>66条AI新闻 + 24条人物动态 + 18条测评视频，每小时更新。挑一条回来粘贴，就能生成内容包。</p>
+<a href="https://gicp.fun/s/fdjak4/" target="_blank" rel="noopener"><button class="btn secondary" style="width:100%">打开热点趋势汇总 →</button></a>
+</section>
+
+<section class="card">
+<h2>付费版（即将开放）</h2>
+<div class="price">
+<div class="plan"><h3>创作者包</h3><div class="money">¥99</div><p>批量生成<br>赛道模板<br>标题库</p></div>
+<div class="plan hot"><h3>矩阵包 ⭐</h3><div class="money">¥199</div><p>多账号版本<br>去水印文案<br>每周热点包</p></div>
+<div class="plan"><h3>代做包</h3><div class="money">¥299</div><p>人工改稿<br>封面建议<br>发布清单</p></div>
+</div>
+<p class="muted">付费入口占位：后续接小红书店铺 / 支付链接。先用免费版验证，有人问价再开售。</p>
+</section>
+<section class="card"><h2>常见问题</h2><details><summary>免费版能用几次？</summary><p class="muted">每天免费生成，够日常选题；批量、赛道模板和去水印在付费版。</p></details><details><summary>生成内容能直接发吗？</summary><p class="muted">改几个字核对事实后发，不承诺爆款涨粉。</p></details><details><summary>怎么买付费版？</summary><p class="muted">小红书店铺/私信咨询，99-299元一次性。</p></details></section>
+<section class="card"><h2>配套工具</h2><p><a href="https://gicp.fun/s/fdjak4/">🔥 热点趋势汇总（每小时更新）</a> · <a href="../prompt-library/index.html">创作者提示词库</a> · <a href="https://github.com/jim131431/ai-hot-topics">AI导航站模板</a></p></section><footer>原创工具 · 内容需人工核对事实<br><a href="https://gicp.fun/s/fdjak4/">热点趋势汇总</a> · <a href="https://github.com/jim131431/ai-hot-topics">GitHub</a></footer>
+</main>
+<div class="toast" id="toast">已复制</div>
+<script>
+const examples=["小米把机器人大脑开源了","AI说话时也能同时听你说话","一句话生成能走进去的3D世界","MAGI-2开源，商用先停","AI能点外卖了，下单先确认"];
+const ex=document.getElementById('examples');
+examples.forEach(t=>{const b=document.createElement('button');b.className='chip';b.textContent=t;b.onclick=()=>{document.getElementById('topic').value=t;generate()};ex.appendChild(b)});
+let pack={douyin:'',xhs:'',prompt:'',all:''};
+function clean(s){return s.trim().replace(/\s+/g,' ')}
+function short(s,n){return s.length>n?s.slice(0,n):s}
+function generate(){
+ const topic=clean(document.getElementById('topic').value)||'AI热点';
+ const track=document.getElementById('track').value;
+ const tone=document.getElementById('tone').value;
+ const fact=clean(document.getElementById('fact').value);
+ const core=topic.replace(/[，。！？!?].*$/,'');
+ const hooks={
+  surprise:[`${core}，重点不在表面`,`${core}？先把边界说清`,`这件事，普通人真正要看的是后半句`],
+  plain:[`${core}，一句话讲清`,`${core}到底发生了什么`,`别刷碎片了，这条看懂${core}`],
+  question:[`${core}，你觉得是机会还是坑？`,`${core}，下一步会怎样？`,`如果${core}，你会先用吗？`],
+  warning:[`${core}，先别急着跟风`,`${core}，这3个坑先避开`,`看到${core}，先确认这件事`]
+ }[tone];
+ const factLine=fact||'先核对官方说法：确认了什么、没确认什么，再决定要不要跟进。';
+ const voice=`先别只看标题。${topic}。${factLine} 对普通人来说，真正重要的不是热闹，而是它会不会改变你接下来怎么做：能用的先小范围试，边界没说清的先别投入。我的判断是，先收藏观察，等下一步实测再下结论。你怎么看？`;
+ const tags={ 'AI热点':'#AI #人工智能 #AI热点 #科技','AI工具':'#AI工具 #效率工具 #人工智能 #AI','机器人':'#机器人 #具身智能 #AI #科技','电商带货':'#电商 #带货 #AI工具 #创业','本地生活':'#本地生活 #探店 #AI #生活方式','职场效率':'#职场 #效率 #AI工具 #打工人','副业赚钱':'#副业 #AI #赚钱思路 #普通人'}[track];
+ pack.douyin=`【抖音标题 3选1】
+1. ${hooks[0]}
+2. ${hooks[1]}
+3. ${hooks[2]}
+
+【30秒口播稿】
+${voice}
+
+【分镜表】
+0-3秒：官方/真实流动画面大特写，字幕只放核心词
+3-10秒：切关键界面或产品动作，口播讲发生了什么
+10-20秒：切细节/对比画面，讲清事实边界
+20-27秒：切使用场景，讲普通人该怎么做
+27-30秒：回到主画面，抛问题引导评论
+
+【封面文案】
+主字：${short(core,14)}
+小字：先看边界
+（纯画面封面时只保留画面，不堆大字）
+
+【正文标签】
+${tags}
+
+【首评】
+你觉得这事是机会，还是先等等？我把每小时热点放主页同名页了，挑选题不用刷一天。`;
+ const xhsTitle=short(core.replace(/[，,].*$/,'')+'，先看边界',20);
+ pack.xhs=`【小红书标题 ≤20字】
+${xhsTitle}
+
+【正文】
+${topic}。
+
+我先把边界说清：${factLine}
+
+普通人不用急着站队，先看三件事：
+1. 官方到底确认了什么
+2. 现在能不能真的用上
+3. 成本和风险谁承担
+
+我的做法：先收藏，等实测和下一步消息，再决定要不要投入时间。
+你会先试，还是先观望？
+
+${tags} #AI记录
+
+【4张图分镜】
+图1 封面：主画面+大标题「${short(core,16)}」
+图2 发生了什么：时间/主体/关键动作三行字
+图3 边界：已确认 / 未确认 两栏对照
+图4 结论：普通人怎么做 + 评论区提问`;
+ pack.prompt=`【生图提示词】
+竖版9:16，${topic}，真实科技新闻感，主体清晰，流动感构图，深蓝紫渐变光影，画面干净，高清细节，不要文字，不要水印，不要夸张表情
+
+【生视频提示词】
+竖版9:16，${topic}，官方演示风格的真实流动画面，镜头缓慢推进后横移，主体持续运动，细节清晰，节奏紧凑，结尾停在关键画面，不要静态图片推镜，不要文字水印
+
+【英文版 Image Prompt】
+Vertical 9:16, ${topic}, realistic tech-news visual, clear subject, dynamic composition, deep blue-violet lighting, clean frame, high detail, no text, no watermark`;
+ pack.all=`AI热点内容包｜${topic}\n赛道：${track}\n\n${pack.douyin}\n\n${pack.xhs}\n\n${pack.prompt}\n\n热点选题：https://gicp.fun/s/fdjak4/`;
+ ['douyin','xhs','prompt','all'].forEach(k=>document.getElementById(k).textContent=pack[k]);
+ document.getElementById('result').classList.add('show');
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+ document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));document.getElementById(b.dataset.tab).classList.add('active');
+});
+async function copyText(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}const toast=document.getElementById('toast');toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1400)}
+function copyCurrent(){const id=document.querySelector('.tab.active').dataset.tab;copyText(pack[id])}
+function copyAll(){copyText(pack.all)}
+function downloadTxt(){const blob=new Blob([pack.all],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='AI热点内容包.txt';a.click();URL.revokeObjectURL(a.href)}
+generate();
+</script>
+</body>
+</html>
