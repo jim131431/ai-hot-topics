@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI热点一键变内容包｜抖音+小红书</title>
+<meta property="og:title" content="AI热点一键变内容包"><meta property="og:description" content="热点→抖音+小红书全套内容包，10秒出包"><meta property="og:type" content="website"><meta name="twitter:card" content="summary"><meta property="og:url" content="https://jim131431.github.io/ai-hot-topics/products/content-pack.html"><meta name="theme-color" content="#0b1020"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔥</text></svg>">
+<meta name="description" content="输入一个AI热点主题，一键生成抖音标题、口播、分镜、封面、小红书图文和生图生视频提示词。">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#0b1020;color:#eef2ff;line-height:1.65}
+a{color:#8ab4ff}.wrap{max-width:980px;margin:auto;padding:18px 16px 90px}
+.hero{padding:34px 22px;border-radius:26px;background:linear-gradient(135deg,#1d2b64,#5b2a86 55%,#0f766e);box-shadow:0 20px 50px #0008}
+.badge{display:inline-block;padding:4px 12px;border:1px solid #ffffff55;border-radius:999px;font-size:13px;background:#ffffff18}
+h1{font-size:clamp(30px,7vw,52px);line-height:1.12;margin:16px 0 10px}.sub{font-size:17px;color:#dbeafe;max-width:760px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.stat{background:#ffffff16;border:1px solid #ffffff2b;padding:10px 14px;border-radius:16px}
+.card{background:#131a30;border:1px solid #263154;border-radius:22px;padding:20px;margin-top:18px;box-shadow:0 12px 30px #0005}
+label{font-weight:700;display:block;margin:14px 0 7px}input,select,textarea{width:100%;font-size:16px;padding:14px;border-radius:14px;border:1px solid #35436e;background:#0d1428;color:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#7c9cff;box-shadow:0 0 0 3px #7c9cff33}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:680px){.grid{grid-template-columns:1fr}.hero{padding:26px 18px}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.chip{border:1px solid #3b4a7d;background:#182242;color:#dbeafe;border-radius:999px;padding:7px 12px;cursor:pointer}
+.btn{border:0;border-radius:15px;padding:15px 20px;font-size:17px;font-weight:800;cursor:pointer}.primary{width:100%;margin-top:20px;background:linear-gradient(90deg,#ff5a3c,#ff2e7e);color:#fff}
+.secondary{background:#23315e;color:#fff}.ghost{background:transparent;border:1px solid #3b4a7d;color:#dbeafe}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.actions .btn{flex:1;min-width:150px}
+.result{display:none}.result.show{display:block}.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:4px}.tab{white-space:nowrap;border:1px solid #3b4a7d;background:#0d1428;color:#cbd5e1;padding:9px 15px;border-radius:999px;cursor:pointer}.tab.active{background:#315efb;color:#fff;border-color:#315efb}
+.panel{display:none;white-space:pre-wrap;background:#0d1428;border:1px solid #263154;border-radius:16px;padding:18px;margin-top:14px;word-break:break-word}.panel.active{display:block}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:680px){.price{grid-template-columns:1fr}}
+.plan{border:1px solid #35436e;border-radius:18px;padding:18px;background:#0d1428}.plan.hot{border-color:#ff5a3c}.money{font-size:34px;font-weight:900}.muted{color:#a8b3cf;font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#fff;color:#111;padding:12px 18px;border-radius:999px;font-weight:700;transition:.25s;z-index:9}.toast.show{transform:translate(-50%,0)}
+:focus-visible{outline:3px solid #7c9cff;outline-offset:2px;border-radius:8px}
+.chip,.tab{min-height:44px}.btn{min-height:48px}.count{font-size:12.5px;color:#a8b3cf;text-align:right;margin-top:4px}
+.hist{display:flex;flex-direction:column;gap:8px;margin-top:8px}.hist button{text-align:left;background:#0d1428;border:1px solid #35436e;color:#dbeafe;border-radius:12px;padding:11px 14px;cursor:pointer;font-size:14px;min-height:44px}
+.hist .row{display:flex;gap:8px}.hist .row button:first-child{flex:1}.hist .del{flex:0 0 48px;text-align:center}
+.statsline{color:#a8b3cf;font-size:13.5px;margin:10px 2px 0}
+.cmp{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}.cmp th,.cmp td{border:1px solid #35436e;padding:10px;text-align:left}.cmp th{background:#0d1428}.cmp td:last-child{color:#7ee2b8;font-weight:700}
+.paybtns{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.paybtns .btn{flex:1;min-width:180px;text-align:center;text-decoration:none}
+.btn[disabled]{opacity:.55;cursor:not-allowed}.unlock{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.unlock input{flex:1;min-width:200px;text-transform:uppercase}.unlock .btn{flex:0 0 auto}
+.status{margin:10px 0;font-weight:700}.status.ok{color:#7ee2b8}.status.err{color:#ff9c9c}.quota{color:#ffd166;font-weight:700}
+footer{text-align:center;color:#93a4c7;padding:30px 10px}.small{font-size:13px;color:#93a4c7}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section class="hero">
+<span class="badge">🔥 免费版 · 每天找选题不用刷一天</span>
+<h1>AI热点一键变<br>抖音 + 小红书内容包</h1>
+<p class="sub">输入一个热点主题，立刻拿到3个抖音标题、30秒口播、分镜、封面文案、标签首评、小红书图文，以及生图、生视频提示词。改几个字，就能开拍。</p>
+<div class="stats"><div class="stat">⚡ 10秒出包</div><div class="stat">🎬 抖音全套</div><div class="stat">📕 小红书全套</div><div class="stat">🎨 双提示词</div></div>
+</section>
+
+<section class="card">
+<h2>1. 输入热点</h2>
+<label for="topic">热点主题 / 标题 / 一句话</label>
+<input id="topic" maxlength="120" aria-describedby="topicCount" value="Gemini 4代码被复制，谷歌确认测试云被入侵" placeholder="例如：小米把机器人大脑开源了">
+<div class="count" id="topicCount" aria-live="polite"></div><p class="small" style="margin:12px 0 2px">示例一键填充（点一个直接出包）：</p><div class="chips" id="examples" role="group" aria-label="示例一键填充"></div>
+<div class="grid">
+<div><label for="track">赛道</label><select id="track"><option>AI热点</option><option>AI工具</option><option>机器人</option><option>电商带货</option><option>本地生活</option><option>职场效率</option><option>副业赚钱</option></select></div>
+<div><label for="tone">语气</label><select id="tone"><option value="surprise">惊讶但不夸大</option><option value="plain">说人话讲清楚</option><option value="question">提问引发讨论</option><option value="warning">提醒避坑</option></select></div>
+</div>
+<label for="fact">已知事实（可选，写清边界更可信）</label>
+<textarea id="fact" rows="3" maxlength="400" aria-describedby="factCount" placeholder="例如：官方确认了什么、没确认什么、普通人要注意什么">官方确认测试环境被入侵、代码被复制；没发现用户数据被访问；是否包含权重未披露。</textarea>
+<div class="count" id="factCount" aria-live="polite"></div><button type="button" class="btn primary" onclick="generate()">一键生成内容包</button>
+<p class="small quota" id="quotaLine" aria-live="polite"></p><p class="small">免费版生成基础内容包。发布前请核对事实，不夸大、不承诺涨粉变现；涉及AI生成画面时按平台要求声明。</p>
+</section>
+
+<section class="card" id="historyCard" hidden><h2>最近生成（本机保存）</h2><div class="hist" id="history"></div><div class="actions"><button type="button" class="btn ghost" onclick="clearHistory()">清空历史</button></div></section>
+<section class="card result" id="result" aria-live="polite">
+<h2>2. 你的内容包</h2><p class="statsline" id="packStats"></p>
+<div class="tabs" role="tablist" aria-label="内容包分类">
+<button type="button" role="tab" aria-selected="true" class="tab active" data-tab="douyin">🎬 抖音</button>
+<button type="button" role="tab" aria-selected="false" class="tab" data-tab="xhs">📕 小红书</button>
+<button type="button" role="tab" aria-selected="false" class="tab" data-tab="prompt">🎨 提示词</button>
+<button type="button" role="tab" aria-selected="false" class="tab" data-tab="all">📦 全部</button>
+</div>
+<div class="panel active" id="douyin"></div>
+<div class="panel" id="xhs"></div>
+<div class="panel" id="prompt"></div>
+<div class="panel" id="all"></div>
+<div class="actions">
+<button type="button" class="btn secondary" onclick="copyCurrent()">复制当前</button>
+<button type="button" class="btn secondary" onclick="copyAll()">复制全部</button>
+<button type="button" class="btn ghost" onclick="downloadTxt()">下载 TXT</button>
+<button type="button" class="btn ghost" id="downloadMdBtn" onclick="downloadMd()">下载 Markdown 🔒</button>
+</div>
+</section>
+
+<section class="card">
+<h2>没选题？先看每小时热点</h2>
+<p>66条AI新闻 + 24条人物动态 + 18条测评视频，每小时更新。挑一条回来粘贴，就能生成内容包。</p>
+<a class="btn secondary" style="display:block;text-align:center;text-decoration:none" href="https://gicp.fun/s/fdjak4/" target="_blank" rel="noopener">打开热点趋势汇总 →</a>
+</section>
+
+<section class="card" id="paywall">
+<h2>免费版 vs 付费版</h2>
+<table class="cmp"><thead><tr><th>功能</th><th>免费版</th><th>付费版 ¥99</th></tr></thead><tbody>
+<tr><td>每日生成</td><td>3 次/天</td><td>不限次</td></tr>
+<tr><td>抖音+小红书+提示词全套</td><td>✅</td><td>✅</td></tr>
+<tr><td>额外 5 个标题 + 3 条首评变体</td><td>—</td><td>✅</td></tr>
+<tr><td>导出格式</td><td>TXT（带免费版落款）</td><td>TXT + Markdown（无落款）</td></tr>
+<tr><td>赛道模板与后续更新</td><td>—</td><td>✅ 随完整包更新</td></tr>
+</tbody></table>
+<div class="price">
+<div class="plan hot"><h3>创作者包 ⭐</h3><div class="money">¥99</div><p>不限次生成<br>标题/首评变体<br>Markdown 导出</p></div>
+<div class="plan"><h3>矩阵包</h3><div class="money">¥199</div><p>多账号版本<br>每周热点包<br>优先答疑</p></div>
+<div class="plan"><h3>代做包</h3><div class="money">¥299</div><p>人工改稿<br>封面建议<br>发布清单</p></div>
+</div>
+<div class="paybtns" id="buyBtns"></div>
+<p class="muted" id="buyNote"></p>
+<h3>已购买？输入激活码解锁</h3>
+<div class="unlock"><label class="sr" for="licenseCode" style="position:absolute;left:-9999px">激活码</label>
+<input id="licenseCode" placeholder="例如 CP-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
+<button type="button" class="btn secondary" onclick="activate()">激活解锁</button>
+<button type="button" class="btn ghost" id="deactivateBtn" onclick="deactivate()" hidden>退出付费版</button></div>
+<p class="status" id="licenseStatus" aria-live="polite"></p>
+<details><summary>下单与交付说明</summary><p class="muted">1）在上方购买入口下单（入口未配置时显示「即将上架」，暂不能付款）；2）付款后按订单页/私信提示领取激活码；3）回到本页输入激活码，解锁状态保存在本机浏览器，换设备需重新输入同一激活码。激活码请勿公开分享。</p></details>
+<details><summary>售后与退款（上架前以店铺页为准）</summary><p class="muted">激活码无法使用、重复扣款等订单问题，凭订单号联系店铺客服处理。数字产品一经交付激活码，原则上不支持无理由退款；未交付或激活失败且无法解决的，按平台规则退款。此为占位说明，正式售卖前商家须在店铺页确认最终政策。</p></details>
+</section>
+<section class="card"><h2>常见问题</h2><details><summary>免费版能用几次？</summary><p class="muted">免费版每天可生成 3 次；不限次、标题变体和 Markdown 导出在付费版（¥99）。</p></details><details><summary>生成内容能直接发吗？</summary><p class="muted">改几个字核对事实后发，不承诺爆款涨粉。</p></details><details><summary>怎么买付费版？</summary><p class="muted">通过上方购买入口下单（未上架时显示「即将上架」），付款后领取激活码在本页解锁。</p></details></section>
+<section class="card"><h2>配套工具</h2><p><a href="https://gicp.fun/s/fdjak4/">🔥 热点趋势汇总（每小时更新）</a> · <a href="https://jim131431.github.io/ai-hot-topics/products/prompt-library.html">创作者提示词库</a> · <a href="https://github.com/jim131431/ai-hot-topics">AI导航站模板</a></p></section><footer>原创工具 · 内容需人工核对事实<br><a href="https://gicp.fun/s/fdjak4/">热点趋势汇总</a> · <a href="https://github.com/jim131431/ai-hot-topics">GitHub</a></footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite">已复制</div>
+<script>
+const examples=[
+{topic:"小米把机器人大脑开源了",track:"机器人",tone:"surprise",fact:"官方开源机器人大脑模型，普通人先看能不能用上、硬件门槛多高。"},
+{topic:"AI说话时也能同时听你说话",track:"AI热点",tone:"plain",fact:"全双工语音演示，边说边听可打断；公开可用范围以官方为准。"},
+{topic:"一句话生成能走进去的3D世界",track:"AI工具",tone:"question",fact:"输入一句话生成可进入的3D场景；效果与开放范围待实测。"},
+{topic:"MAGI-2开源，商用先停",track:"AI热点",tone:"warning",fact:"权重开源但商用需单独书面授权，硬件门槛高，普通电脑跑不动。"},
+{topic:"AI能点外卖了，下单先确认",track:"AI工具",tone:"warning",fact:"邀请制上线，下单付款前需人工确认，别买第三方邀请码。"}];
+const ex=document.getElementById('examples');
+examples.forEach(e=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=e.topic;b.setAttribute('aria-label','示例填充：'+e.topic);b.onclick=()=>{fillForm(e);generate()};ex.appendChild(b)});
+function fillForm(e){document.getElementById('topic').value=e.topic;document.getElementById('track').value=e.track;document.getElementById('tone').value=e.tone;document.getElementById('fact').value=e.fact;updateCounts()}
+function updateCounts(){const t=document.getElementById('topic').value,f=document.getElementById('fact').value;
+ document.getElementById('topicCount').textContent=`主题 ${t.length}/120 字`;
+ document.getElementById('factCount').textContent=`事实边界 ${f.length}/400 字，写清已确认/未确认更可信`}
+['topic','fact'].forEach(id=>document.getElementById(id).addEventListener('input',updateCounts));
+const HKEY='contentPackHistoryV1';
+function loadHistory(){try{return JSON.parse(localStorage.getItem(HKEY)||'[]')}catch(e){return[]}}
+function saveHistory(entry){let h=loadHistory().filter(x=>x.topic!==entry.topic);h.unshift(entry);h=h.slice(0,10);
+ try{localStorage.setItem(HKEY,JSON.stringify(h))}catch(e){} renderHistory()}
+function renderHistory(){const h=loadHistory(),card=document.getElementById('historyCard'),box=document.getElementById('history');
+ card.hidden=!h.length;box.innerHTML='';
+ h.forEach((e,i)=>{const row=document.createElement('div');row.className='row';
+  const b=document.createElement('button');b.type='button';b.textContent='↩ '+e.topic+'（'+e.track+'）';b.onclick=()=>{fillForm(e);generate()};
+  const d=document.createElement('button');d.type='button';d.className='del';d.textContent='✕';d.setAttribute('aria-label','删除这条历史');
+  d.onclick=()=>{const hh=loadHistory();hh.splice(i,1);try{localStorage.setItem(HKEY,JSON.stringify(hh))}catch(err){}renderHistory()};
+  row.append(b,d);box.appendChild(row)})}
+function clearHistory(){try{localStorage.removeItem(HKEY)}catch(e){}renderHistory()}
+
+/* ===== 收费配置（商家填写）=====
+   gumroadUrl / xiaohongshuUrl: 填真实商品链接后购买按钮自动可点；留空显示「即将上架」，不会假装收款。
+   licenseHashes: 激活码的 SHA-256 哈希列表（用 products/生成激活码.py 生成，勿把明文激活码写进网页）。 */
+const PAY_CONFIG={price:99,gumroadUrl:"",xiaohongshuUrl:"",licenseHashes:[]};
+const LIC_KEY='contentPackLicenseV1',QUOTA_KEY='contentPackQuotaV1',FREE_DAILY=3;
+function isPaid(){try{return !!JSON.parse(localStorage.getItem(LIC_KEY)||'null')}catch(e){return false}}
+async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function activate(){const code=document.getElementById('licenseCode').value.trim().toUpperCase();const st=document.getElementById('licenseStatus');
+ if(!code){st.textContent='请先输入激活码';st.className='status err';return}
+ if(!PAY_CONFIG.licenseHashes.length){st.textContent='激活通道尚未开放（商品未上架），暂无法激活。';st.className='status err';return}
+ const h=await sha256(code);
+ if(PAY_CONFIG.licenseHashes.includes(h)){try{localStorage.setItem(LIC_KEY,JSON.stringify({code,at:Date.now()}))}catch(e){}
+  st.textContent='✅ 已解锁付费版：不限次生成 + 标题变体 + Markdown 导出';st.className='status ok';paintPay();generate(false)}
+ else{st.textContent='激活码不正确，请核对后重试（注意不要多打空格）。';st.className='status err'}}
+function deactivate(){try{localStorage.removeItem(LIC_KEY)}catch(e){}document.getElementById('licenseStatus').textContent='已退出付费版，恢复免费版限额。';paintPay();generate(false)}
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function quotaUsed(){try{const q=JSON.parse(localStorage.getItem(QUOTA_KEY)||'null');return q&&q.date===todayStr()?q.count:0}catch(e){return 0}}
+function quotaAdd(){try{localStorage.setItem(QUOTA_KEY,JSON.stringify({date:todayStr(),count:quotaUsed()+1}))}catch(e){}}
+function paintPay(){const paid=isPaid();
+ document.getElementById('quotaLine').textContent=paid?'✅ 付费版已解锁：不限次生成':`免费版：今日已用 ${quotaUsed()}/${FREE_DAILY} 次`;
+ document.getElementById('deactivateBtn').hidden=!paid;
+ const md=document.getElementById('downloadMdBtn');if(md)md.textContent=paid?'下载 Markdown':'下载 Markdown 🔒';
+ const box=document.getElementById('buyBtns');box.innerHTML='';
+ [['Gumroad 购买 ¥99',PAY_CONFIG.gumroadUrl],['小红书店铺购买 ¥99',PAY_CONFIG.xiaohongshuUrl]].forEach(([label,url])=>{
+  if(url){const a=document.createElement('a');a.className='btn primary';a.style.marginTop='0';a.href=url;a.target='_blank';a.rel='noopener';a.textContent=label;box.appendChild(a)}
+  else{const b=document.createElement('button');b.type='button';b.className='btn ghost';b.disabled=true;b.textContent=label+'（即将上架）';box.appendChild(b)}});
+ document.getElementById('buyNote').textContent=(PAY_CONFIG.gumroadUrl||PAY_CONFIG.xiaohongshuUrl)
+  ?'付款后按订单提示领取激活码，回到本页输入解锁。'
+  :'购买入口尚未配置，暂不能付款。先用免费版，有人问价再上架——不会在此页直接收款。';}
+let pack={douyin:'',xhs:'',prompt:'',all:''};
+function clean(s){return s.trim().replace(/\s+/g,' ')}
+function short(s,n){return s.length>n?s.slice(0,n):s}
+function generate(save=true){
+ if(save&&!isPaid()&&quotaUsed()>=FREE_DAILY){
+  document.getElementById('quotaLine').textContent='免费版今日 3 次已用完，明天再来，或解锁付费版不限次。';
+  document.getElementById('paywall').scrollIntoView({behavior:'smooth'});return}
+ const topic=clean(document.getElementById('topic').value)||'AI热点';
+ const track=document.getElementById('track').value;
+ const tone=document.getElementById('tone').value;
+ const fact=clean(document.getElementById('fact').value);
+ const core=topic.replace(/[，。！？!?].*$/,'');
+ const hooks={
+  surprise:[`${core}，重点不在表面`,`${core}？先把边界说清`,`这件事，普通人真正要看的是后半句`],
+  plain:[`${core}，一句话讲清`,`${core}到底发生了什么`,`别刷碎片了，这条看懂${core}`],
+  question:[`${core}，你觉得是机会还是坑？`,`${core}，下一步会怎样？`,`如果${core}，你会先用吗？`],
+  warning:[`${core}，先别急着跟风`,`${core}，这3个坑先避开`,`看到${core}，先确认这件事`]
+ }[tone];
+ const factLine=fact||'先核对官方说法：确认了什么、没确认什么，再决定要不要跟进。';
+ const voice=`先别只看标题。${topic}。${factLine} 对普通人来说，真正重要的不是热闹，而是它会不会改变你接下来怎么做：能用的先小范围试，边界没说清的先别投入。我的判断是，先收藏观察，等下一步实测再下结论。你怎么看？`;
+ const tags={ 'AI热点':'#AI #人工智能 #AI热点 #科技','AI工具':'#AI工具 #效率工具 #人工智能 #AI','机器人':'#机器人 #具身智能 #AI #科技','电商带货':'#电商 #带货 #AI工具 #创业','本地生活':'#本地生活 #探店 #AI #生活方式','职场效率':'#职场 #效率 #AI工具 #打工人','副业赚钱':'#副业 #AI #赚钱思路 #普通人'}[track];
+ pack.douyin=`【抖音标题 3选1】
+1. ${hooks[0]}
+2. ${hooks[1]}
+3. ${hooks[2]}
+
+【30秒口播稿】
+${voice}
+
+【分镜表】
+0-3秒：官方/真实流动画面大特写，字幕只放核心词
+3-10秒：切关键界面或产品动作，口播讲发生了什么
+10-20秒：切细节/对比画面，讲清事实边界
+20-27秒：切使用场景，讲普通人该怎么做
+27-30秒：回到主画面，抛问题引导评论
+
+【封面文案】
+主字：${short(core,14)}
+小字：先看边界
+（纯画面封面时只保留画面，不堆大字）
+
+【正文标签】
+${tags}
+
+【首评】
+你觉得这事是机会，还是先等等？我把每小时热点放主页同名页了，挑选题不用刷一天。`;
+ const xhsTitle=short(core.replace(/[，,].*$/,'')+'，先看边界',20);
+ pack.xhs=`【小红书标题 ≤20字】
+${xhsTitle}
+
+【正文】
+${topic}。
+
+我先把边界说清：${factLine}
+
+普通人不用急着站队，先看三件事：
+1. 官方到底确认了什么
+2. 现在能不能真的用上
+3. 成本和风险谁承担
+
+我的做法：先收藏，等实测和下一步消息，再决定要不要投入时间。
+你会先试，还是先观望？
+
+${tags} #AI记录
+
+【4张图分镜】
+图1 封面：主画面+大标题「${short(core,16)}」
+图2 发生了什么：时间/主体/关键动作三行字
+图3 边界：已确认 / 未确认 两栏对照
+图4 结论：普通人怎么做 + 评论区提问`;
+ pack.prompt=`【生图提示词】
+竖版9:16，${topic}，真实科技新闻感，主体清晰，流动感构图，深蓝紫渐变光影，画面干净，高清细节，不要文字，不要水印，不要夸张表情
+
+【生视频提示词】
+竖版9:16，${topic}，官方演示风格的真实流动画面，镜头缓慢推进后横移，主体持续运动，细节清晰，节奏紧凑，结尾停在关键画面，不要静态图片推镜，不要文字水印
+
+【英文版 Image Prompt】
+Vertical 9:16, ${topic}, realistic tech-news visual, clear subject, dynamic composition, deep blue-violet lighting, clean frame, high detail, no text, no watermark`;
+ if(isPaid()){pack.douyin+=`\n\n【付费版·额外标题】\n1. ${core}，我替你把重点圈出来了\n2. 别再刷碎片了，${core}看这一条\n3. ${core}之后，普通人的机会在哪\n4. ${core}，3个细节决定成败\n5. 从${core}看懂下一步趋势\n\n【付费版·首评变体】\n- 你先试还是先观望？评论区说说理由\n- 收藏了，等实测结果再回来对答案\n- 这事我站观望派，边界没说清不投入`}
+ pack.all=`AI热点内容包｜${topic}\n赛道：${track}\n\n${pack.douyin}\n\n${pack.xhs}\n\n${pack.prompt}\n\n热点选题：https://gicp.fun/s/fdjak4/${isPaid()?'':'\n（免费版生成 · 解锁付费版去落款）'}`;
+ ['douyin','xhs','prompt','all'].forEach(k=>document.getElementById(k).textContent=pack[k]);
+ const voiceLen=voice.length,secs=Math.max(10,Math.round(voiceLen/4.5));
+ document.getElementById('packStats').textContent=`字数统计：口播 ${voiceLen} 字（约 ${secs} 秒）· 小红书标题 ${xhsTitle.length}/20 字 · 全包 ${pack.all.length} 字`;
+ if(save){saveHistory({topic,track,tone,fact});if(!isPaid())quotaAdd();paintPay()}
+ document.getElementById('result').classList.add('show');
+ const r=document.getElementById('result');if(r.scrollIntoView)r.scrollIntoView({behavior:'smooth'});
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tab').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-selected','false')});b.classList.add('active');b.setAttribute('aria-selected','true');
+ document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));document.getElementById(b.dataset.tab).classList.add('active');
+});
+async function copyText(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}const toast=document.getElementById('toast');toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1400)}
+function copyCurrent(){const id=document.querySelector('.tab.active').dataset.tab;copyText(pack[id])}
+function copyAll(){copyText(pack.all)}
+function downloadMd(){if(!isPaid()){document.getElementById('paywall').scrollIntoView({behavior:'smooth'});
+ document.getElementById('licenseStatus').textContent='Markdown 导出是付费版功能，输入激活码解锁。';return}
+ const blob=new Blob(['# AI热点内容包\n\n```\n'+pack.all+'\n```\n'],{type:'text/markdown;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='AI热点内容包.md';a.click();URL.revokeObjectURL(a.href)}
+function downloadTxt(){const blob=new Blob([pack.all],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='AI热点内容包.txt';a.click();URL.revokeObjectURL(a.href)}
+updateCounts();renderHistory();paintPay();generate(false);
+</script>
+</body>
+</html>
