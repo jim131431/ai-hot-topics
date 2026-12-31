@@ -36,7 +36,7 @@ button.ghost{background:transparent;color:#1d9bf0;border:1px solid #536471}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 // 后端配置（Supabase项目创建后填入；anon key是公开钥匙，安全靠数据库RLS规则）
-const SUPABASE_URL="https://ydkerxjytwbrptgrwocf.supabase.co", SUPABASE_ANON_KEY="sb_publishable_ExoA6Gs6AqRxrZHiUBXp4Q_6h54BL89";
+const SUPABASE_URL="https://ydkerxjytwbrptgrwocf.supabase.co", SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlka2VyeGp5dHdicnB0Z3J3b2NmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg3MTg0NTcsImV4cCI6MjExNDI5NDQ1N30.9JvZCRYJQiDv7QgMwpSf0xQjishd_n4ScaOo-g3AK6E";
 const $=id=>document.getElementById(id);
 let sb=null,user=null,profile=null;
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
