@@ -1,0 +1,29 @@
+name: Refresh social news
+on:
+  schedule:
+    - cron: '3,13,23,33,43,53 * * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/social-news.yml'
+      - 'tools/social_news.py'
+permissions:
+  contents: write
+concurrency:
+  group: social-news
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/social_news.py
+      - name: Update headline index only when changed
+        run: |
+          git diff --quiet -- social/news.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add social/news.json
+          git commit -m "刷新新闻索引"
+          git push origin HEAD:main
