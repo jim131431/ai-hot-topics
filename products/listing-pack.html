@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>商品上架文案包</title><meta name="description" content="闲鱼 小红书 商品标题 详情文案 代做"><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#f6f7fb;color:#17203a;line-height:1.65}.w{max-width:940px;margin:auto;padding:18px 16px 70px}.hero{padding:34px 24px;border-radius:24px;background:linear-gradient(135deg,#123a8f,#6d28d9 60%,#0f766e);color:#fff}h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:10px 0}.card{background:#fff;border:1px solid #e2e6f2;border-radius:20px;padding:20px;margin-top:18px;box-shadow:0 4px 20px #17203a0d}label{font-weight:700;display:block;margin:14px 0 6px}input,select,textarea{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid #cbd3e6;background:#fff;color:#17203a}textarea{min-height:110px}button{background:#f59e0b;color:#111;border:0;padding:13px 20px;border-radius:999px;font-weight:800;font-size:16px;cursor:pointer;margin:14px 8px 0 0}button.ghost{background:#e8ecf7;color:#17203a}pre{white-space:pre-wrap;background:#0f1730;color:#eef2ff;border-radius:14px;padding:16px;min-height:140px;overflow:auto}.price{display:flex;gap:10px;flex-wrap:wrap}.price div{flex:1;min-width:170px;background:#ffffff22;padding:14px;border-radius:14px}.tag{display:inline-block;background:#fff3;color:#fff;padding:3px 10px;border-radius:999px;font-size:13px}small{opacity:.85}.err{color:#b91c1c;font-weight:700}</style></head><body><div class="w"><div class="hero"><span class="tag">原创工具 · 免费试用 · 代做服务承接</span><h1>商品上架文案包</h1><p>小商家和闲鱼卖家最缺的不是货，是能成交的标题和详情。免费生成一版，批量上架再找代做。</p><div class="price"><div><b>免费</b><br>单品文案包</div><div><b>¥49</b><br>5个商品批量版</div><div><b>¥99</b><br>10个+种草笔记</div><div><b>¥199</b><br>整店文案梳理</div></div><p><small>说明：在线生成为免费体验版；人工精修/代做通过闲鱼或小红书私信咨询后下单，页面本身不收款。先看免费样稿，满意再下单。</small></p></div><div class="card"><h2>免费生成：商品标题 + 详情文案 + 主图文案（闲鱼/小红书/淘宝通用）</h2>
+<label>卖什么</label><input id="prod" placeholder="例：手工编织包 / 二手iPhone / 本地美甲套餐 / AI代做服务">
+<label>卖点与规格</label><textarea id="feat" placeholder="例：纯手工，3个颜色，可定制尺寸，48小时发货，支持退换…"></textarea>
+<label>价格与人群</label><input id="price" placeholder="例：¥129，适合学生党/宝妈/上班族">
+<button onclick="gen()">生成上架文案包</button><button class="ghost" onclick="demo()">填入示例</button></div><div class="card"><h2>生成结果</h2><p class="err" id="err"></p><pre id="out">填好上面信息，点生成按钮，这里会出现可直接复制使用的成品。</pre><button class="ghost" onclick="cp(document.getElementById('out').innerText)">复制结果</button><button class="ghost" onclick="dl('商品上架文案包.txt',document.getElementById('out').innerText)">下载TXT</button></div><div class="card"><h2>怎么下单代做</h2><ol><li>先用免费版生成一版，截图或复制结果。</li><li>在闲鱼搜店铺「北美洲倒立的秋葵」或小红书私信，发：项目名+你的原始材料。</li><li>确认档位和交付时间后再下单；急单先问档期。交付含可编辑文本，含1次小改。</li></ol><h2>常见问题</h2><p><b>会不会编造经历/数据？</b>不会。只用你提供的信息改写，缺数据会标注「待补充」让你填。</p><p><b>多久交付？</b>常规24小时内，急单以私信确认档期为准。</p></div></div><script>function dl(name,text){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=name;a.click()}async function cp(t){try{await navigator.clipboard.writeText(t);alert('已复制')}catch(e){alert('复制失败，请长按输出区手动复制')}}function v(id){return document.getElementById(id).value.trim()}
+function demo(){prod.value='手工编织包';feat.value='纯手工编织，3个颜色可选，可定制尺寸，内衬加厚，48小时发货';price.value='¥129，适合学生党和通勤上班族'}
+function gen(){let p=v('prod'),f=v('feat'),pr=v('price');if(!p||!f){err.textContent='请先填卖什么和卖点规格';return}err.textContent='';
+let feats=f.split(/[，,；;。\n]+/).map(x=>x.trim()).filter(Boolean);
+out.innerText=`【${p}】上架文案包（免费版）
+
+一、标题（选1条，闲鱼/淘宝直接用）
+1. ${p} ${feats.slice(0,3).join(' ')} ${pr}
+2. 【现货】${p}｜${feats[0]||''}｜${feats[1]||'可定制'} 拍下48小时发
+3. ${p} ${pr} ${feats.slice(-2).join(' ')} 急单可聊
+
+二、小红书种草标题
+• 挖到宝了：${p}，${feats[0]||'质感拉满'}
+• ${pr}的${p}长这样？实拍无滤镜
+• 适合${(pr.split(/[，,]/)[1]||'日常使用').trim()}的${p}，附选购避坑
+
+三、详情文案（复制粘贴）
+${p}，${f}。
+✅ ${feats.join('\n✅ ')}
+价格：${pr}
+下单前私信确认库存/档期；有问题先聊再拍，避免拍错。
+（待补充：实拍图3张以上、尺寸/规格对照、售后说明——这三样最影响成交）
+
+四、主图文案（做图时放这3行）
+${p}
+${feats.slice(0,2).join(' · ')}
+${pr}
+
+五、避坑提醒
+标题别堆无关热词（会被限流）；别用「全网最低/第一」等绝对化词；二手/服务类写清成色与交付方式，减少纠纷。
+批量代做版：一次做10个商品的标题+详情+主图文案+小红书种草笔记。档位见页首，私信发「上架文案+${p}」。`}
+</script></body></html>

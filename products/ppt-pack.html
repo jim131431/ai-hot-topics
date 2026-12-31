@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PPT述职年终总结代做</title><meta name="description" content="PPT代做 述职 年终总结 大纲生成"><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#f6f7fb;color:#17203a;line-height:1.65}.w{max-width:940px;margin:auto;padding:18px 16px 70px}.hero{padding:34px 24px;border-radius:24px;background:linear-gradient(135deg,#123a8f,#6d28d9 60%,#0f766e);color:#fff}h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:10px 0}.card{background:#fff;border:1px solid #e2e6f2;border-radius:20px;padding:20px;margin-top:18px;box-shadow:0 4px 20px #17203a0d}label{font-weight:700;display:block;margin:14px 0 6px}input,select,textarea{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid #cbd3e6;background:#fff;color:#17203a}textarea{min-height:110px}button{background:#f59e0b;color:#111;border:0;padding:13px 20px;border-radius:999px;font-weight:800;font-size:16px;cursor:pointer;margin:14px 8px 0 0}button.ghost{background:#e8ecf7;color:#17203a}pre{white-space:pre-wrap;background:#0f1730;color:#eef2ff;border-radius:14px;padding:16px;min-height:140px;overflow:auto}.price{display:flex;gap:10px;flex-wrap:wrap}.price div{flex:1;min-width:170px;background:#ffffff22;padding:14px;border-radius:14px}.tag{display:inline-block;background:#fff3;color:#fff;padding:3px 10px;border-radius:999px;font-size:13px}small{opacity:.85}.err{color:#b91c1c;font-weight:700}</style></head><body><div class="w"><div class="hero"><span class="tag">原创工具 · 免费试用 · 代做服务承接</span><h1>PPT述职年终总结代做</h1><p>年底述职季：闲鱼PPT代做帖近1.5万人想要，抖音热榜全是跨年话题。先免费拿到逐页大纲，再决定要不要整套代做。</p><div class="price"><div><b>免费</b><br>逐页大纲+制作规范</div><div><b>¥99</b><br>10页内整套代做</div><div><b>¥199</b><br>含图表+讲稿</div><div><b>¥299</b><br>急单/竞聘专版</div></div><p><small>说明：在线生成为免费体验版；人工精修/代做通过闲鱼或小红书私信咨询后下单，页面本身不收款。先看免费样稿，满意再下单。</small></p></div><div class="card"><h2>免费生成：述职/年终总结PPT逐页大纲</h2>
+<label>场景</label><select id="scene"><option>年终总结述职</option><option>转正述职</option><option>项目汇报</option><option>竞聘演讲</option><option>课程/培训分享</option></select>
+<label>你的岗位与今年主要工作</label><textarea id="work" placeholder="例：运营，做了3次大促活动，公众号涨粉，带2人，处理客诉…"></textarea>
+<label>关键数据（没有就写待补充）</label><input id="data" placeholder="例：销售额+23%，客诉下降15%，完成率108%">
+<label>页数</label><select id="pages"><option>8</option><option selected>10</option><option>12</option><option>15</option></select>
+<button onclick="gen()">生成逐页大纲</button><button class="ghost" onclick="demo()">填入示例</button></div><div class="card"><h2>生成结果</h2><p class="err" id="err"></p><pre id="out">填好上面信息，点生成按钮，这里会出现可直接复制使用的成品。</pre><button class="ghost" onclick="cp(document.getElementById('out').innerText)">复制结果</button><button class="ghost" onclick="dl('PPT述职年终总结代做.txt',document.getElementById('out').innerText)">下载TXT</button></div><div class="card"><h2>怎么下单代做</h2><ol><li>先用免费版生成一版，截图或复制结果。</li><li>在闲鱼搜店铺「北美洲倒立的秋葵」或小红书私信，发：项目名+你的原始材料。</li><li>确认档位和交付时间后再下单；急单先问档期。交付含可编辑文本，含1次小改。</li></ol><h2>常见问题</h2><p><b>会不会编造经历/数据？</b>不会。只用你提供的信息改写，缺数据会标注「待补充」让你填。</p><p><b>多久交付？</b>常规24小时内，急单以私信确认档期为准。</p></div></div><script>function dl(name,text){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=name;a.click()}async function cp(t){try{await navigator.clipboard.writeText(t);alert('已复制')}catch(e){alert('复制失败，请长按输出区手动复制')}}function v(id){return document.getElementById(id).value.trim()}
+function demo(){work.value='电商运营，负责3次大促活动、店铺日常运营和2名新人带教，处理大促期间客诉';data.value='大促销售额同比+23%，客诉率下降15%，目标完成率108%'}
+function gen(){let s=v('scene'),w=v('work'),d=v('data')||'待补充：核心指标完成率',n=+v('pages');if(!w){err.textContent='请先填岗位与主要工作';return}err.textContent='';
+let secs=['封面：姓名+岗位+一句年度关键词','目录：成果总览 / 重点项目 / 问题复盘 / 明年计划',`成果总览：一页讲清——${d}（大数字+对比图）`,`重点工作1：${w.split(/[，,；;。]/)[0]||w}（背景-动作-结果）`,'重点工作2：第二项核心工作（同结构，配过程图）','重点工作3：协作与带教/跨部门配合','问题复盘：1个真实问题+原因+已采取的改进（别写假大空）','能力成长：今年新掌握的技能/工具，举例','明年计划：3个目标，每个带数字和时间节点','结尾：感谢+一句承诺，留提问时间'];
+while(secs.length<n)secs.splice(secs.length-2,0,'补充页：数据明细/案例截图（选最有说服力的一张）');
+secs=secs.slice(0,n);
+out.innerText=`【${s}】${n}页PPT逐页大纲（免费版）
+核心数据锚点：${d}
+你的工作主线：${w}
+
+`+secs.map((x,i)=>`第${i+1}页 ${x}`).join('\n')+`
+
+每页制作规范：
+• 标题写结论不写过程（例：「大促销售额同比+23%」而不是「大促活动介绍」）
+• 一页一个观点，正文不超过5行，数字放大加粗
+• 图表优先：柱状图做对比，折线图做趋势，别堆表格
+• 讲稿提示：每页准备30秒口播，先说结论再说证据
+
+人工代做版含：按大纲做成可编辑PPT源文件+统一版式+图表制作+讲稿逐字稿。档位见页首，私信发「PPT+${s}」并附你的数据即可。`}
+</script></body></html>

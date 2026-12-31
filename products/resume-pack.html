@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>简历优化+面试陪练</title><meta name="description" content="简历诊断 岗位定制 面试陪练 代做"><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#f6f7fb;color:#17203a;line-height:1.65}.w{max-width:940px;margin:auto;padding:18px 16px 70px}.hero{padding:34px 24px;border-radius:24px;background:linear-gradient(135deg,#123a8f,#6d28d9 60%,#0f766e);color:#fff}h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:10px 0}.card{background:#fff;border:1px solid #e2e6f2;border-radius:20px;padding:20px;margin-top:18px;box-shadow:0 4px 20px #17203a0d}label{font-weight:700;display:block;margin:14px 0 6px}input,select,textarea{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid #cbd3e6;background:#fff;color:#17203a}textarea{min-height:110px}button{background:#f59e0b;color:#111;border:0;padding:13px 20px;border-radius:999px;font-weight:800;font-size:16px;cursor:pointer;margin:14px 8px 0 0}button.ghost{background:#e8ecf7;color:#17203a}pre{white-space:pre-wrap;background:#0f1730;color:#eef2ff;border-radius:14px;padding:16px;min-height:140px;overflow:auto}.price{display:flex;gap:10px;flex-wrap:wrap}.price div{flex:1;min-width:170px;background:#ffffff22;padding:14px;border-radius:14px}.tag{display:inline-block;background:#fff3;color:#fff;padding:3px 10px;border-radius:999px;font-size:13px}small{opacity:.85}.err{color:#b91c1c;font-weight:700}</style></head><body><div class="w"><div class="hero"><span class="tag">原创工具 · 免费试用 · 代做服务承接</span><h1>简历优化+面试陪练</h1><p>闲鱼上简历优化帖数千人想要、小红书简历笔记万级赞——求职者愿意为「能过筛的简历」付费。先免费诊断，再决定要不要人工精修。</p><div class="price"><div><b>免费</b><br>诊断+定制要点+陪练题</div><div><b>¥79</b><br>一页成稿精修（Word）</div><div><b>¥149</b><br>双版定制+面试答法</div><div><b>¥199</b><br>急单/行业专版</div></div><p><small>说明：在线生成为免费体验版；人工精修/代做通过闲鱼或小红书私信咨询后下单，页面本身不收款。先看免费样稿，满意再下单。</small></p></div><div class="card"><h2>免费生成：简历诊断 + 岗位定制要点 + 面试陪练题</h2>
+<label>目标岗位 / 行业</label><input id="job" placeholder="例：银行柜员 / 互联网运营 / 国企行政">
+<label>你的经历（粘贴现有简历要点，越具体越好）</label><textarea id="exp" placeholder="例：3年零售销售，月均接待200人，带过2个新人，做过会员活动，销售额提升过…"></textarea>
+<label>岗位JD关键词（可选，粘贴招聘要求）</label><textarea id="jd" placeholder="例：沟通能力、抗压、数据分析、Excel、客户维护"></textarea>
+<button onclick="gen()">生成诊断与定制版</button><button class="ghost" onclick="demo()">填入示例</button></div><div class="card"><h2>生成结果</h2><p class="err" id="err"></p><pre id="out">填好上面信息，点生成按钮，这里会出现可直接复制使用的成品。</pre><button class="ghost" onclick="cp(document.getElementById('out').innerText)">复制结果</button><button class="ghost" onclick="dl('简历优化+面试陪练.txt',document.getElementById('out').innerText)">下载TXT</button></div><div class="card"><h2>怎么下单代做</h2><ol><li>先用免费版生成一版，截图或复制结果。</li><li>在闲鱼搜店铺「北美洲倒立的秋葵」或小红书私信，发：项目名+你的原始材料。</li><li>确认档位和交付时间后再下单；急单先问档期。交付含可编辑文本，含1次小改。</li></ol><h2>常见问题</h2><p><b>会不会编造经历/数据？</b>不会。只用你提供的信息改写，缺数据会标注「待补充」让你填。</p><p><b>多久交付？</b>常规24小时内，急单以私信确认档期为准。</p></div></div><script>function dl(name,text){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=name;a.click()}async function cp(t){try{await navigator.clipboard.writeText(t);alert('已复制')}catch(e){alert('复制失败，请长按输出区手动复制')}}function v(id){return document.getElementById(id).value.trim()}
+function demo(){job.value='银行客户经理';exp.value='3年零售销售，月均接待客户200人，负责会员维护和活动执行，带过2名新人，熟悉Excel做销售报表';jd.value='客户维护 沟通能力 抗压 Excel 合规意识 业绩达成'}
+function gen(){let j=v('job'),e=v('exp'),jd=v('jd');if(!j||!e){err.textContent='请先填目标岗位和你的经历';return}err.textContent='';
+let nums=(e.match(/\d+/g)||[]).length;let score=55+Math.min(20,nums*5)+(jd?10:0)+(e.length>80?10:0);if(score>95)score=95;
+let kws=jd?jd.split(/[\s,，、；;]+/).filter(Boolean):['沟通协作','结果导向','学习能力'];
+let miss=kws.filter(k=>!e.includes(k));
+out.innerText=`【${j}】简历诊断报告（免费版）
+综合分：${score}/100（量化数据 ${nums} 处${nums<3?'，偏少——这是简历最容易被刷掉的原因':''}）
+
+一、诊断结论
+1. ${nums<3?'经历缺数字：每条经历补上「数量/金额/比例/排名」，没有就写范围，不要编造。':'已有量化数据，继续把最强的数字放进每条第一行。'}
+2. JD关键词覆盖：${kws.join('、')}${miss.length?'；未覆盖：'+miss.join('、')+'（有相关经历就补进去，没有不要硬编）':'；覆盖较全'}。
+3. 结构建议：一页内，顺序=求职意向→核心优势3条→工作经历（倒序）→技能证书。
+
+二、岗位定制版核心优势（可直接粘贴）
+• 目标岗位：${j}。${e}。
+• 围绕「${kws.slice(0,3).join(' / ')}」组织经历：每条用「做了什么→用了什么方法→结果数字」改写。
+• 开头30字版本：具备与${j}直接相关的实操经验，能快速上手，注重结果与复盘（待补充：最强的一项业绩数字）。
+
+三、面试陪练（先自答，再私信要参考答法）
+1. 为什么想做${j}？（答：过往经历与岗位的连接点+长期打算）
+2. 讲一次最难搞的客户/任务，你怎么处理的？（STAR：情境-任务-行动-结果）
+3. ${kws[0]||'沟通能力'}方面，你举个具体例子？
+4. 入职前30天你打算怎么做？
+5. 你有什么想问我们的？（问团队目标/新人培养，别先问加班费）
+
+四、下一步
+免费版到此。人工精修版含：逐句改写成一页成稿（Word可编辑）+ 按JD定制第二版 + 面试问答参考答法。档位见页首，私信发「简历+${j}」即可。`}
+</script></body></html>
