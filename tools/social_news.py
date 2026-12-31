@@ -7,6 +7,7 @@ feeds=[
 ('爱范儿','www.ifanr.com/feed','f6'),('少数派','sspai.com/feed','f7'),
 ('小众软件','www.appinn.com/feed/','g4'),('虎嗅','www.huxiu.com/rss/0.xml','g7'),
 ('钛媒体','www.tmtpost.com/rss.xml','g8'),('36氪','www.36kr.com/feed','l3')]
+feeds.extend([('中国新闻网','www.chinanews.com.cn/rss/'+section+'.xml','cn'+str(i)) for i,section in [(0,'finance'),(1,'world'),(5,'sports'),(6,'culture')]])
 seed='--seed' in sys.argv
 def collect(feed):
     name,host,file=feed
