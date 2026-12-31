@@ -53,11 +53,8 @@
   var s = document.createElement("script");
   s.async = true;
   s.src = "https://cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.min.js";
-  s.onload = function () {
-    setTimeout(function () {
-      if (!done) finish(parseInt((el.textContent || "").trim(), 10) || 0);
-    }, 2000);
-  };
+  /* 不在脚本onload时标记今日已计：计数接口可能比脚本慢，
+     只有观察到服务端把真实数写进元素才finish；无响应下次可重试。 */
   s.onerror = function () {
     if (obs) obs.disconnect();
     el.textContent = String(cachedNum);
@@ -66,5 +63,5 @@
   setTimeout(function () {
     if (obs) obs.disconnect();
     if (!done) el.textContent = String(cachedNum);
-  }, 10000);
+  }, 30000);
 })();
