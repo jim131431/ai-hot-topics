@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>复制链接 · 热点趋势汇总</title>
+<style>
+body{margin:0;background:#000;color:#e7e9ea;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+.box{max-width:420px;width:100%;text-align:center}
+h1{font-size:20px;margin:0 0 8px}
+p{color:#71767b;font-size:14px;line-height:1.6;margin:0 0 18px;word-break:break-all}
+button{display:block;width:100%;min-height:52px;border:0;border-radius:999px;background:#1d9bf0;color:#fff;font-size:16px;font-weight:800;margin:10px 0;cursor:pointer}
+button.ghost{background:#000;border:1px solid #536471;color:#e7e9ea}
+#msg{color:#1d9bf0;font-weight:700;min-height:22px}
+a{color:#1d9bf0}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1 id="title">热点趋势汇总</h1>
+  <p id="linkText">https://gicp.fun/s/fdjak4/</p>
+  <div id="msg"></div>
+  <button id="copyBtn" type="button">复制链接</button>
+  <button id="shareBtn" type="button">分享给朋友</button>
+  <button class="ghost" type="button" onclick="window.close();history.back()">返回</button>
+  <p>每小时更新的AI新闻：66条AI新闻＋24条人物动态＋18条测评视频，一页看完。</p>
+</div>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var url = params.get("u") || "https://gicp.fun/s/fdjak4/";
+  var title = params.get("t") || "热点趋势汇总";
+  document.getElementById("title").textContent = title;
+  document.getElementById("linkText").textContent = url;
+  var msg = document.getElementById("msg");
+  function copy() {
+    function done() { msg.textContent = "✓ 链接已复制，发给朋友就能打开"; }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch (e) { msg.textContent = "复制失败，长按上面的链接手动复制"; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, fallback);
+    } else fallback();
+  }
+  document.getElementById("copyBtn").addEventListener("click", copy);
+  document.getElementById("shareBtn").addEventListener("click", function () {
+    if (navigator.share) {
+      navigator.share({ title: title, text: "AI热点每小时更新，找选题不用刷一天", url: url }).catch(function () {});
+    } else copy();
+  });
+  /* 打开即尝试自动复制（浏览器可能要求点一下按钮才允许） */
+  copy();
+})();
+</script>
+</body>
+</html>
