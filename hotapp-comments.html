@@ -34,9 +34,24 @@
 .c img,.c .ph{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#536471;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
 .c .nm{font-weight:800}.c .tm{color:#71767b;font-size:13px}.c .tx{margin-top:2px;line-height:1.5;word-break:break-word;white-space:pre-wrap}
 .empty{color:#71767b;text-align:center;padding:36px 16px}
+.back{background:none;border:0;color:#e7e9ea;font-size:20px;cursor:pointer;padding:4px 10px 4px 0}
+.postDetail{padding:14px 16px;border-bottom:1px solid #2f3336}
+.postDetail .whoRow{display:flex;gap:12px;align-items:center}
+.postDetail .ph{width:44px;height:44px;border-radius:50%;background:#536471;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.postDetail h2{font-size:20px;line-height:1.4;margin:12px 0 6px}
+.postDetail .sum{color:#e7e9ea;line-height:1.6}
+.pactions{display:flex;justify-content:space-between;border-top:1px solid #2f3336;border-bottom:1px solid #2f3336;margin-top:14px;padding:8px 4px}
+.pactions button{background:none;border:0;color:#71767b;font-size:14px;cursor:pointer;padding:6px 10px;border-radius:999px}
+.pactions button:hover{color:#1d9bf0;background:rgba(29,155,240,.1)}
+.pactions button.liked{color:#f91880}.pactions button.reposted{color:#00ba7c}
+.cactions{display:flex;gap:22px;margin-top:6px}
+.cactions button{background:none;border:0;color:#71767b;font-size:13px;cursor:pointer;padding:2px}
+.cactions button.liked{color:#f91880}
+.editPanel{padding:16px;border-bottom:1px solid #2f3336;display:none}
 @media(max-width:640px){.wrap{border:0}.auth{padding:24px 20px}}
 </style></head><body><div class="wrap">
-<div class="top"><h1 id="threadTitle">💬 评论区</h1><div class="sub" id="threadSub">登录后参与讨论</div></div>
+<div class="top"><button class="back" id="backBtn" aria-label="返回">←</button><span style="font-weight:800;font-size:19px" id="topLabel">帖子</span></div>
+<div class="postDetail" id="postDetail" style="display:none"></div>
 <div id="authBox" class="auth">
  <div class="logo">🔥</div><h2 id="authTitle">登录热点趋势</h2><p class="hint">QQ邮箱、谷歌邮箱等任意邮箱都能用</p>
  <div class="tabs"><button id="tabLogin" class="on">登录</button><button id="tabReg">注册</button></div>
@@ -93,7 +108,15 @@ async function refreshUser(){const{data}=await sb.auth.getUser();user=data.user;
  if(user){const{data:p}=await sb.from('profiles').select('nickname,avatar').eq('id',user.id).maybeSingle();profile=p;
   const nick=(profile&&profile.nickname)||user.email.split('@')[0],av=profile&&profile.avatar;
   authBox.style.display='none';meBox.style.display='block';
-  meRow.innerHTML=avatarHtml(av,nick)+`<div><div class="nm">${esc(nick)}</div><div class="em">${esc(user.email)}</div></div><button id="logoutBtn">退出</button>`;
+  meRow.innerHTML=avatarHtml(av,nick)+`<div><div class="nm">${esc(nick)}</div><div class="em">${esc(user.email)}</div></div><button id="editBtn">编辑资料</button><button id="logoutBtn">退出</button>`;
+  editBtn.onclick=async()=>{const nn=prompt('新昵称',nick);if(nn===null)return;
+   const upd={id:user.id,nickname:nn.trim()||nick};
+   if(confirm('同时更换头像？点确定选图片，取消只改昵称')){avatarFile.onchange=async()=>{const f=avatarFile.files[0];if(!f)return;
+     const img=new Image();img.onload=async()=>{const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d');
+      const s=Math.min(img.width,img.height);x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,160,160);
+      upd.avatar=c.toDataURL('image/jpeg',.82);await sb.from('profiles').upsert(upd);refreshUser();};
+     img.src=URL.createObjectURL(f);};avatarFile.click();}
+   else{await sb.from('profiles').upsert(upd);refreshUser();}};
   composeAvatar.innerHTML=avatarHtml(av,nick);
   logoutBtn.onclick=async()=>{await sb.auth.signOut();location.reload();};
  }else{authBox.style.display='block';meBox.style.display='none';}
@@ -110,6 +133,48 @@ async function load(){const{data,error}=await sb.from('comments').select('id,use
  const ids=[...new Set(data.map(c=>c.user_id))];
  const{data:ps}=await sb.from('profiles').select('id,avatar').in('id',ids);
  const avMap={};(ps||[]).forEach(p=>avMap[p.id]=p.avatar);
- list.innerHTML=data.map(c=>`<div class="c">${avatarHtml(avMap[c.user_id],c.nickname)}<div><span class="nm">${esc(c.nickname)}</span> <span class="tm">· ${new Date(c.created_at).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</span><div class="tx">${esc(c.content)}</div></div></div>`).join('');}
-refreshUser();
+ list.innerHTML=data.map(c=>`<div class="c">${avatarHtml(avMap[c.user_id],c.nickname)}<div><span class="nm">${esc(c.nickname)}</span> <span class="tm">· ${new Date(c.created_at).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</span><div class="tx">${esc(c.content)}</div><div class="cactions"><button data-clike="${c.id}">🤍 <span></span></button><button data-creply="${esc(c.nickname)}">💬 回复</button>${user&&c.user_id===user.id?`<button data-cdel="${c.id}">🗑 删除</button>`:''}</div></div></div>`).join('');}
+
+backBtn.onclick=()=>{if(history.length>1)history.back();else location.href='https://gicp.fun/s/fdjak4/';};
+const WHO=qs.get('who')||'',SUM=qs.get('summary')||'',TIME=qs.get('time')||'',HANDLE=qs.get('handle')||'';
+let likeCount=0,repostCount=0,replyCount=0,myLike=false,myRepost=false;
+function renderPost(){if(!POST_TITLE)return;postDetail.style.display='block';
+ postDetail.innerHTML=`<div class="whoRow"><div class="ph">${esc((WHO||'🔥').slice(0,1))}</div><div><div style="font-weight:800">${esc(WHO||'热点趋势')} <span style="color:#1d9bf0">✓</span></div><div class="sub">${esc(HANDLE)} ${TIME?'· '+esc(TIME):''}</div></div></div>
+ <h2>${esc(POST_TITLE)}</h2><div class="sum">${esc(SUM)}</div>
+ <div class="pactions">
+  <button id="actReply">💬 <span id="replyN">${replyCount||''}</span></button>
+  <button id="actRepost" class="${myRepost?'reposted':''}">🔁 <span>${repostCount||''}</span></button>
+  <button id="actLike" class="${myLike?'liked':''}">${myLike?'❤️':'🤍'} <span>${likeCount||''}</span></button>
+  <button id="actShare">↗ 分享</button></div>`;
+ actReply.onclick=()=>{content.focus();content.scrollIntoView({behavior:'smooth',block:'center'});};
+ actShare.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);actShare.textContent='✓ 已复制';}catch(e){prompt('复制链接',location.href);}};
+ actLike.onclick=()=>toggleAct('post_likes','myLike');
+ actRepost.onclick=()=>toggleAct('post_reposts','myRepost');}
+async function toggleAct(table,flag){if(!user){authBox.scrollIntoView({behavior:'smooth'});return;}
+ if(window[flag]){await sb.from(table).delete().eq('post_key',POST_KEY).eq('user_id',user.id);}
+ else{await sb.from(table).insert({post_key:POST_KEY,user_id:user.id});}
+ loadCounts();}
+async function loadCounts(){if(!POST_TITLE)return;
+ const[l,r,c]=await Promise.all([
+  sb.from('post_likes').select('user_id').eq('post_key',POST_KEY),
+  sb.from('post_reposts').select('user_id').eq('post_key',POST_KEY),
+  sb.from('comments').select('id',{count:'exact',head:true}).eq('post_key',POST_KEY)]);
+ likeCount=(l.data||[]).length;repostCount=(r.data||[]).length;replyCount=c.count||0;
+ myLike=!!user&&(l.data||[]).some(x=>x.user_id===user.id);
+ myRepost=!!user&&(r.data||[]).some(x=>x.user_id===user.id);
+ window.myLike=myLike;window.myRepost=myRepost;renderPost();}
+const _load=load;load=async function(){await _load();loadCounts();
+ // comment actions: like / reply / delete own
+ const{data:cls}=await sb.from('comment_likes').select('comment_id,user_id');
+ const likeMap={};(cls||[]).forEach(x=>{likeMap[x.comment_id]=(likeMap[x.comment_id]||0)+1;});
+ document.querySelectorAll('[data-clike]').forEach(btn=>{const id=+btn.dataset.clike;
+  const mine=!!user&&(cls||[]).some(x=>x.comment_id===id&&x.user_id===user.id);
+  btn.innerHTML=(mine?'❤️':'🤍')+' <span>'+(likeMap[id]||'')+'</span>';btn.classList.toggle('liked',mine);
+  btn.onclick=async()=>{if(!user){authBox.scrollIntoView({behavior:'smooth'});return;}
+   if(mine)await sb.from('comment_likes').delete().eq('comment_id',id).eq('user_id',user.id);
+   else await sb.from('comment_likes').insert({comment_id:id,user_id:user.id});load();};});
+ document.querySelectorAll('[data-creply]').forEach(btn=>btn.onclick=()=>{content.value='@'+btn.dataset.creply+' ';content.focus();content.oninput();});
+ document.querySelectorAll('[data-cdel]').forEach(btn=>btn.onclick=async()=>{if(confirm('删除这条评论？')){await sb.from('comments').delete().eq('id',+btn.dataset.cdel);load();}});
+};
+refreshUser();loadCounts();
 </script></body></html>
