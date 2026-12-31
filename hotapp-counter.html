@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浏览量</title>
+<style>
+html,body{margin:0;padding:0;background:#000;overflow:hidden}
+#num{color:#1d9bf0;font:800 15px/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+</style>
+</head>
+<body>
+<span id="num">106</span>
+<span id="busuanzi_page_pv" hidden></span>
+<script>
+/* 热点趋势汇总浏览量（iframe版，2026-12-31）
+   花生壳托管拦截页面脚本，计数放进GitHub Pages的iframe里跑。
+   基数106为2026-12-31凌晨实测真实总浏览量；此后新访客在此基础上累加：
+   显示 = 105 + 本计数页的page_pv（首次加载pv=1显示106，之后每位新访客+1）。
+   同一浏览器同一天只计一次、刷新不重复计数；永不重置、只累加不回退，
+   显示取缓存与服务端换算值较大者；只用page_pv，禁止site_pv。 */
+(function () {
+  var el = document.getElementById("num");
+  var raw = document.getElementById("busuanzi_page_pv");
+  var d = new Date(),
+    today = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+  var cachedDate = "", cachedVal = "";
+  try {
+    cachedDate = localStorage.getItem("hotapp_pv_date") || "";
+    cachedVal = localStorage.getItem("hotapp_pv_value") || "";
+  } catch (e) {}
+  var BASE = 105;
+  var cachedNum = Math.max(106, parseInt(cachedVal, 10) || 0);
+  el.textContent = String(cachedNum);
+  if (cachedDate === today) return;
+  var done = false;
+  function finish(pv) {
+    if (done || !pv) return;
+    done = true;
+    var showNum = Math.max(cachedNum, BASE + pv);
+    el.textContent = String(showNum);
+    try {
+      localStorage.setItem("hotapp_pv_date", today);
+      localStorage.setItem("hotapp_pv_value", String(showNum));
+    } catch (e) {}
+  }
+  var obs = null;
+  try {
+    obs = new MutationObserver(function () {
+      var v = parseInt((raw.textContent || "").trim(), 10);
+      if (v) { if (obs) obs.disconnect(); finish(v); }
+    });
+    obs.observe(raw, { childList: true, characterData: true, subtree: true });
+  } catch (e) {}
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.min.js";
+  s.onerror = function () { if (obs) obs.disconnect(); };
+  document.body.appendChild(s);
+  setTimeout(function () { if (obs) obs.disconnect(); }, 30000);
+})();
+</script>
+</body>
+</html>
