@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>公考面试陪练包</title><meta name="description" content="公务员面试 事业单位面试 结构化面试陪练"><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#f6f7fb;color:#17203a;line-height:1.65}.w{max-width:940px;margin:auto;padding:18px 16px 70px}.hero{padding:34px 24px;border-radius:24px;background:linear-gradient(135deg,#0f766e,#123a8f 60%,#6d28d9);color:#fff}h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:10px 0}.card{background:#fff;border:1px solid #e2e6f2;border-radius:20px;padding:20px;margin-top:18px;box-shadow:0 4px 20px #17203a0d}label{font-weight:700;display:block;margin:14px 0 6px}input,select,textarea{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid #cbd3e6;background:#fff;color:#17203a}textarea{min-height:110px}button{background:#f59e0b;color:#111;border:0;padding:13px 20px;border-radius:999px;font-weight:800;font-size:16px;cursor:pointer;margin:14px 8px 0 0}button.ghost{background:#e8ecf7;color:#17203a}pre{white-space:pre-wrap;background:#0f1730;color:#eef2ff;border-radius:14px;padding:16px;min-height:160px;overflow:auto}.price{display:flex;gap:10px;flex-wrap:wrap}.price div{flex:1;min-width:170px;background:#ffffff22;padding:14px;border-radius:14px}.tag{display:inline-block;background:#fff3;color:#fff;padding:3px 10px;border-radius:999px;font-size:13px}small{opacity:.88}.err{color:#b91c1c;font-weight:700}</style></head><body><div class="w"><div class="hero"><span class="tag">原创工具 · 免费试用 · 代做服务承接</span><h1>公考面试陪练包</h1><p>2027-01-01闲鱼实查：公务员面试资料帖最高1,451人想要、陪练服务在售。资料买了不会答等于白买——先免费拿到答题框架和模拟题，再决定要不要人工陪练。</p><div class="price"><div><b>免费</b><br>框架+模拟题+7天计划</div><div><b>¥79</b><br>岗位题包+参考答法</div><div><b>¥149</b><br>文字陪练3轮批改</div><div><b>¥199</b><br>急单/考前冲刺</div></div><p><small>说明：在线生成为免费体验版；人工服务通过闲鱼或小红书私信咨询确认后下单，页面本身不收款。先看免费样稿，满意再下单，不满意不用付。</small></p></div><div class="card"><h2>免费生成：结构化面试答题框架 + 模拟题</h2>
+<label>报考岗位 / 系统</label><input id="job" placeholder="例：乡镇公务员 / 事业单位综合岗 / 医疗岗">
+<label>最怕的题型</label><select id="kind"><option>综合分析（社会现象）</option><option>应急应变</option><option>人际关系</option><option>组织管理</option><option>自我认知/岗位匹配</option></select>
+<label>你的经历（工作/实习/志愿，越具体越好）</label><textarea id="exp" placeholder="例：2年社区工作，做过防汛值班和居民调解，熟悉基层情况"></textarea>
+<button onclick="gen()">生成陪练包</button><button class="ghost" onclick="demo()">填入示例</button></div><div class="card"><h2>生成结果</h2><p class="err" id="err"></p><pre id="out">填好上面信息，点生成按钮，这里会出现可直接复制使用的成品。</pre><button class="ghost" onclick="cp(document.getElementById('out').innerText)">复制结果</button><button class="ghost" onclick="dl('公考面试陪练包.txt',document.getElementById('out').innerText)">下载TXT</button></div><div class="card"><h2>怎么下单</h2><ol><li>先用免费版生成一版，截图或复制结果。</li><li>在闲鱼搜店铺「北美洲倒立的秋葵」或小红书私信，发：项目名+你的原始材料。</li><li>确认档位、交付时间和修改次数后再下单；急单先问档期。</li></ol><h2>常见问题</h2><p><b>会给我背范文吗？</b>不背范文。给结构和你自己经历的答法，考场上才不慌、不撞车。</p><p><b>医疗/教师岗能做吗？</b>能，私信说明系统，按专业场景出题。</p></div></div><script>function dl(n,t){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=n;a.click()}async function cp(t){try{await navigator.clipboard.writeText(t);alert('已复制')}catch(e){alert('复制失败，请长按输出区手动复制')}}function v(id){return document.getElementById(id).value.trim()}
+function demo(){job.value='乡镇公务员';exp.value='2年社区工作，做过防汛值班、居民调解和政策宣传，熟悉基层情况';kind.value='应急应变'}
+function gen(){let j=v('job'),k=v('kind'),e=v('exp');if(!j||!e){err.textContent='请先填岗位和你的经历';return}err.textContent='';
+let frames={'综合分析（社会现象）':'表态（辩证看）→分析原因（制度/执行/意识三层）→对策（每条对应一个原因）→结合岗位收尾','应急应变':'稳住现场→分清轻重缓急→逐项处置并上报→事后复盘防再发','人际关系':'先反思自己→主动沟通摸清原因→用工作成果化解→长期维护','组织管理':'明确目的→事前筹备（人财物时）→事中控场→事后总结汇报','自我认知/岗位匹配':'经历证据→能力与岗位的对应关系→入职打算（具体到前3个月）'};
+out.innerText=`【${j}】面试陪练包（免费版）
+你的经历锚点：${e}
+
+一、「${k}」答题框架（背结构，不背范文）
+${frames[k]}
+每道题控制在2分30秒内：开头15秒亮观点，中间分3点，每点先说结论再举例，结尾回扣岗位。
+
+二、模拟题（先录音自答，再对框架改）
+1. 结合「${j}」岗位，谈谈你为什么适合。（用你的经历：${e.split(/[，,；;。]/)[0]}，讲成STAR故事）
+2. ${k}专项题：工作中突发舆情/群众投诉（按岗位替换场景），你第一步做什么？
+3. 领导交办的任务和你手头工作冲突，怎么办？
+4. 你负责的活动参与人数远低于预期，怎么补救？
+5. 入职后发现工作和想象差距很大，你怎么调整？
+
+三、把经历变成答题素材（只用真实经历，不编造）
+• 你的王牌事例：${e}——准备3个版本：30秒版、1分钟版、2分钟版
+• 每个事例标好：冲突是什么、你做了什么、结果数字（没有就写待补充，不要编）
+
+四、7天练习计划
+第1-2天：5类题型框架各练2题，录音听口头禅和卡顿
+第3-5天：每天1套3题限时模拟，站着答、计时
+第6天：只练最弱题型「${k}」+岗位认知
+第7天：全真模拟1套，早睡，备好证件衣物
+
+人工陪练版含：按你的岗位出题+逐题批改答法+参考答法（结构版）+录音点评。档位见页首，私信发「面试+${j}」。本服务只做备考辅导，不涉及任何考试违规内容。`}
+</script></body></html>

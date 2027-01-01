@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>短视频代剪辑分镜包</title><meta name="description" content="短视频代剪辑 脚本分镜 抖音小红书代剪"><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#f6f7fb;color:#17203a;line-height:1.65}.w{max-width:940px;margin:auto;padding:18px 16px 70px}.hero{padding:34px 24px;border-radius:24px;background:linear-gradient(135deg,#0f766e,#123a8f 60%,#6d28d9);color:#fff}h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:10px 0}.card{background:#fff;border:1px solid #e2e6f2;border-radius:20px;padding:20px;margin-top:18px;box-shadow:0 4px 20px #17203a0d}label{font-weight:700;display:block;margin:14px 0 6px}input,select,textarea{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid #cbd3e6;background:#fff;color:#17203a}textarea{min-height:110px}button{background:#f59e0b;color:#111;border:0;padding:13px 20px;border-radius:999px;font-weight:800;font-size:16px;cursor:pointer;margin:14px 8px 0 0}button.ghost{background:#e8ecf7;color:#17203a}pre{white-space:pre-wrap;background:#0f1730;color:#eef2ff;border-radius:14px;padding:16px;min-height:160px;overflow:auto}.price{display:flex;gap:10px;flex-wrap:wrap}.price div{flex:1;min-width:170px;background:#ffffff22;padding:14px;border-radius:14px}.tag{display:inline-block;background:#fff3;color:#fff;padding:3px 10px;border-radius:999px;font-size:13px}small{opacity:.88}.err{color:#b91c1c;font-weight:700}</style></head><body><div class="w"><div class="hero"><span class="tag">原创工具 · 免费试用 · 代做服务承接</span><h1>短视频代剪辑分镜包</h1><p>2027-01-01闲鱼实查：短视频代剪辑帖最高23,152人想要，需求全场第一，但¥1引流帖扎堆。我们不拼1元，先免费给你分镜脚本，代剪明码标价、含字幕音乐封面。</p><div class="price"><div><b>免费</b><br>分镜脚本+发布文案</div><div><b>¥99</b><br>单条代剪（60秒内）</div><div><b>¥269</b><br>3条打包</div><div><b>¥699</b><br>10条月度包</div></div><p><small>说明：在线生成为免费体验版；人工服务通过闲鱼或小红书私信咨询确认后下单，页面本身不收款。先看免费样稿，满意再下单，不满意不用付。</small></p></div><div class="card"><h2>免费生成：短视频脚本分镜 + 封面字 + 发布文案</h2>
+<label>做什么账号 / 卖什么</label><input id="topic" placeholder="例：本地美甲店引流 / 手工包带货 / AI工具测评">
+<label>你手里的素材</label><textarea id="mat" placeholder="例：手机拍的店内环境、3个成品特写、客人好评截图，没有口播"></textarea>
+<label>目标时长</label><select id="dur"><option>30秒</option><option selected>60秒</option><option>90秒</option></select>
+<label>风格</label><select id="style"><option>真实记录感</option><option>快节奏带货</option><option>教程干货</option><option>探店种草</option></select>
+<button onclick="gen()">生成分镜脚本</button><button class="ghost" onclick="demo()">填入示例</button></div><div class="card"><h2>生成结果</h2><p class="err" id="err"></p><pre id="out">填好上面信息，点生成按钮，这里会出现可直接复制使用的成品。</pre><button class="ghost" onclick="cp(document.getElementById('out').innerText)">复制结果</button><button class="ghost" onclick="dl('短视频代剪辑分镜包.txt',document.getElementById('out').innerText)">下载TXT</button></div><div class="card"><h2>怎么下单</h2><ol><li>先用免费版生成一版，截图或复制结果。</li><li>在闲鱼搜店铺「北美洲倒立的秋葵」或小红书私信，发：项目名+你的原始材料。</li><li>确认档位、交付时间和修改次数后再下单；急单先问档期。</li></ol><h2>常见问题</h2><p><b>素材要发什么？</b>手机原视频即可，竖屏最佳；没有素材先用免费分镜照着拍。</p><p><b>多久交付？</b>单条24小时内，打包按私信确认档期。</p></div></div><script>function dl(n,t){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=n;a.click()}async function cp(t){try{await navigator.clipboard.writeText(t);alert('已复制')}catch(e){alert('复制失败，请长按输出区手动复制')}}function v(id){return document.getElementById(id).value.trim()}
+function demo(){topic.value='本地美甲店引流';mat.value='店内环境视频、3个成品特写、价目表照片、客人好评截图，没有口播';style.value='探店种草'}
+function gen(){let t=v('topic'),m=v('mat'),d=v('dur'),s=v('style');if(!t||!m){err.textContent='请先填账号方向和素材情况';return}err.textContent='';
+let sec=parseInt(d);let seg=Math.max(4,Math.round(sec/8));
+out.innerText=`【${t}】${d}短视频分镜脚本（免费版，${s}）
+素材清单（你已有）：${m}
+
+一、开头钩子（选1条，前3秒字幕+口播/配音）
+1. 「别再乱选了，${t}先看这3点」
+2. 「花小钱办大事：${t}真实记录」
+3. 「我把${t}的坑都替你踩完了」
+
+二、分镜表（每镜约${seg}秒，竖屏9:16）
+镜1 0-3s：最强画面特写+钩子字幕，不放logo不寒暄
+镜2 3-${seg+3}s：交代场景——你在哪、解决什么问题（用已有素材：${m.split(/[，,；;。]/)[0]||m}）
+镜3：痛点放大——观众最怕的1件事，说人话
+镜4：过程/细节特写，手部动作、真实声音保留环境音
+镜5：结果展示——前后对比或成品全景，停留2秒让人截图
+镜6：信任证据——好评/数据/价目，数字放大
+镜7：价格或福利锚点（待补充：真实价格，别写虚假原价）
+镜8 结尾：明确动作——「私信发『${t.slice(0,4)}』领清单/预约」，停留封面帧
+
+三、字幕文案规范
+• 每屏不超过14字，关键词换色；配音选自然女声/真人原声，不用机械音
+• 音乐：选平台热门但音量压到人声的30%以下；无音乐版不要发（完播率差很多）
+• 封面：纯画面特写+一行大字「${t}」，不堆字
+
+四、发布文案
+标题：${t}｜真实记录，不吹不黑
+正文：把过程和价格都拍清楚了，细节在视频里。有问题评论区问，看到就回。
+标签：#${t.replace(/\s/g,'')} #真实记录 #本地推荐（按你的城市/品类替换后2个）
+
+五、代剪版包含什么
+你发原始素材→我们出成片：剪辑节奏+字幕+配音/音乐+封面+发布文案，含1次小改。档位见页首，私信发「代剪+${t}」并附素材时长。素材太糊/横屏会先提醒，不硬剪。`}
+</script></body></html>

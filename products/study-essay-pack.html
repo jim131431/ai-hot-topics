@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>留学文书结构润色包</title><meta name="description" content="留学文书 PS SOP 润色 结构提纲"><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#f6f7fb;color:#17203a;line-height:1.65}.w{max-width:940px;margin:auto;padding:18px 16px 70px}.hero{padding:34px 24px;border-radius:24px;background:linear-gradient(135deg,#0f766e,#123a8f 60%,#6d28d9);color:#fff}h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:10px 0}.card{background:#fff;border:1px solid #e2e6f2;border-radius:20px;padding:20px;margin-top:18px;box-shadow:0 4px 20px #17203a0d}label{font-weight:700;display:block;margin:14px 0 6px}input,select,textarea{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid #cbd3e6;background:#fff;color:#17203a}textarea{min-height:110px}button{background:#f59e0b;color:#111;border:0;padding:13px 20px;border-radius:999px;font-weight:800;font-size:16px;cursor:pointer;margin:14px 8px 0 0}button.ghost{background:#e8ecf7;color:#17203a}pre{white-space:pre-wrap;background:#0f1730;color:#eef2ff;border-radius:14px;padding:16px;min-height:160px;overflow:auto}.price{display:flex;gap:10px;flex-wrap:wrap}.price div{flex:1;min-width:170px;background:#ffffff22;padding:14px;border-radius:14px}.tag{display:inline-block;background:#fff3;color:#fff;padding:3px 10px;border-radius:999px;font-size:13px}small{opacity:.88}.err{color:#b91c1c;font-weight:700}</style></head><body><div class="w"><div class="hero"><span class="tag">原创工具 · 免费试用 · 代做服务承接</span><h1>留学文书结构润色包</h1><p>2027-01-01闲鱼实查：留学文书帖最高922人想要，标价¥26-200价格带真实。我们只做基于本人素材的结构与润色，不虚构、不模板——先免费看提纲再决定。</p><div class="price"><div><b>免费</b><br>提纲+素材映射+自查表</div><div><b>¥99</b><br>单篇润色</div><div><b>¥199</b><br>结构重整+润色</div><div><b>¥399</b><br>PS+CV+推荐信提纲全套</div></div><p><small>说明：在线生成为免费体验版；人工服务通过闲鱼或小红书私信咨询确认后下单，页面本身不收款。先看免费样稿，满意再下单，不满意不用付。</small></p></div><div class="card"><h2>免费生成：文书结构提纲 + 素材-能力映射</h2>
+<label>申请学校 / 专业（或方向）</label><input id="sch" placeholder="例：英国传媒硕士 / 美国CS硕士 / 香港商科">
+<label>你的素材（课程、项目、实习、活动，逐条写）</label><textarea id="mat" placeholder="例：本科新闻学，校报编辑2年，实习做过短视频账号从0到5万粉，GPA3.5"></textarea>
+<label>文书类型</label><select id="typ"><option>个人陈述 PS</option><option>动机信 SOP</option><option>简历 CV</option><option>推荐信提纲</option></select>
+<button onclick="gen()">生成结构包</button><button class="ghost" onclick="demo()">填入示例</button></div><div class="card"><h2>生成结果</h2><p class="err" id="err"></p><pre id="out">填好上面信息，点生成按钮，这里会出现可直接复制使用的成品。</pre><button class="ghost" onclick="cp(document.getElementById('out').innerText)">复制结果</button><button class="ghost" onclick="dl('留学文书结构润色包.txt',document.getElementById('out').innerText)">下载TXT</button></div><div class="card"><h2>怎么下单</h2><ol><li>先用免费版生成一版，截图或复制结果。</li><li>在闲鱼搜店铺「北美洲倒立的秋葵」或小红书私信，发：项目名+你的原始材料。</li><li>确认档位、交付时间和修改次数后再下单；急单先问档期。</li></ol><h2>常见问题</h2><p><b>没有初稿怎么办？</b>先用免费提纲按素材写一版，或者选结构重整档，我们陪你搭框架你来填内容。</p><p><b>多久交付？</b>单篇48小时内，申请季急单先问档期。</p></div></div><script>function dl(n,t){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=n;a.click()}async function cp(t){try{await navigator.clipboard.writeText(t);alert('已复制')}catch(e){alert('复制失败，请长按输出区手动复制')}}function v(id){return document.getElementById(id).value.trim()}
+function demo(){sch.value='英国传媒硕士';mat.value='本科新闻学，校报编辑2年，实习做短视频账号从0做到5万粉，GPA3.5，毕业论文研究算法推荐'}
+function gen(){let s=v('sch'),m=v('mat'),t=v('typ');if(!s||!m){err.textContent='请先填申请方向和你的素材';return}err.textContent='';
+let items=m.split(/[，,；;。\n]+/).map(x=>x.trim()).filter(Boolean);
+out.innerText=`【${s}】${t}结构包（免费版）
+原则：只用你本人的真实素材做结构和润色，不虚构经历、不代写造假——招生官最反感模板腔，真实细节才是竞争力。
+
+一、素材-能力映射（你的素材逐条对应）
+${items.map((x,i)=>`${i+1}. ${x} → 证明什么能力？（待你确认：专业基础/实践成果/研究潜力/领导力，选1个主标签）`).join('\n')}
+
+二、${t}提纲（800-1000词版）
+段1 开头（100词）：一个具体场景切入，不要「Since childhood I have been interested in...」
+段2 学术准备（200词）：核心课程+毕业论文/项目，带具体方法与结果
+段3 实践经历（250词）：最强一段经历写深——问题、你的动作、量化结果
+段4 为什么选${s}（200词）：点名2-3门课程/教授方向，和你的目标一一对应（待补充：查官网课程页）
+段5 职业规划（150词）：短期岗位+长期方向，和专业形成闭环
+段6 结尾（50词）：回扣开头场景，一句收束
+
+三、开头三选一（框架示例，填你的细节）
+A 场景型：「凌晨两点，我还在改那条视频的标题——这是我实习时第37次推翻选题。」
+B 问题型：「为什么同一条新闻，有人看完愤怒，有人看完沉默？这个问题把我带进了传媒。」
+C 数据型：用你素材里最强的数字开场（${items[0]||''}相关）。
+
+四、自查清单（交稿前逐项打勾）
+□ 每段有具体细节而非形容词堆砌 □ 学校名/课程名无拼写错误（换校版本逐个核）
+□ 字数在要求±10%内 □ 没有编造的奖项/数据 □ 读出声一遍，不像翻译腔
+
+人工润色版含：基于你的初稿做结构调整+语言润色+逻辑补强，保留你的声音，含1次修改。档位见页首，私信发「文书+${s}」并附初稿或素材。`}
+</script></body></html>
