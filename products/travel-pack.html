@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>旅游攻略定制包</title><meta name="description" content="旅游攻略定制 行程规划 带娃带父母旅行"><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#f6f7fb;color:#17203a;line-height:1.65}.w{max-width:940px;margin:auto;padding:18px 16px 70px}.hero{padding:34px 24px;border-radius:24px;background:linear-gradient(135deg,#0f766e,#123a8f 60%,#6d28d9);color:#fff}h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:10px 0}.card{background:#fff;border:1px solid #e2e6f2;border-radius:20px;padding:20px;margin-top:18px;box-shadow:0 4px 20px #17203a0d}label{font-weight:700;display:block;margin:14px 0 6px}input,select,textarea{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid #cbd3e6;background:#fff;color:#17203a}textarea{min-height:110px}button{background:#f59e0b;color:#111;border:0;padding:13px 20px;border-radius:999px;font-weight:800;font-size:16px;cursor:pointer;margin:14px 8px 0 0}button.ghost{background:#e8ecf7;color:#17203a}pre{white-space:pre-wrap;background:#0f1730;color:#eef2ff;border-radius:14px;padding:16px;min-height:160px;overflow:auto}.price{display:flex;gap:10px;flex-wrap:wrap}.price div{flex:1;min-width:170px;background:#ffffff22;padding:14px;border-radius:14px}.tag{display:inline-block;background:#fff3;color:#fff;padding:3px 10px;border-radius:999px;font-size:13px}small{opacity:.88}.err{color:#b91c1c;font-weight:700}</style></head><body><div class="w"><div class="hero"><span class="tag">原创工具 · 免费试用 · 代做服务承接</span><h1>旅游攻略定制包</h1><p>2027-01-02闲鱼实查：旅游攻略定制帖最高1,624人想要，标价¥1-98。免费攻略看不完、拼不齐——先免费生成行程骨架，人工版逐日落位到时段和餐厅。</p><div class="price"><div><b>免费</b><br>行程骨架+预算拆分</div><div><b>¥59</b><br>3天内定制</div><div><b>¥99</b><br>4-6天定制</div><div><b>¥169</b><br>7天以上/多城</div></div><p><small>说明：在线生成为免费体验版；人工服务通过闲鱼或小红书私信咨询确认后下单，页面本身不收款。先看免费样稿，满意再下单，不满意不用付。</small></p></div><div class="card"><h2>免费生成：逐日行程骨架 + 预算拆分 + 避坑清单</h2>
+<label>去哪 / 几天</label><input id="dest" placeholder="例：成都4天 / 日本关西6天 / 大理3天">
+<label>同行人</label><select id="who"><option>情侣</option><option>带娃家庭</option><option>带父母</option><option>朋友结伴</option><option>一个人</option></select>
+<label>预算（总）</label><input id="budget" placeholder="例：人均3000，不含大交通">
+<label>喜好 / 忌口 / 必去</label><textarea id="pref" placeholder="例：爱吃辣、想看熊猫、不想早起、必去都江堰"></textarea>
+<button onclick="gen()">生成行程骨架</button><button class="ghost" onclick="demo()">填入示例</button></div><div class="card"><h2>生成结果</h2><p class="err" id="err"></p><pre id="out">填好上面信息，点生成按钮，这里会出现可直接复制使用的成品。</pre><button class="ghost" onclick="cp(document.getElementById('out').innerText)">复制结果</button><button class="ghost" onclick="dl('旅游攻略定制包.txt',document.getElementById('out').innerText)">下载TXT</button></div><div class="card"><h2>怎么下单</h2><ol><li>先用免费版生成一版，截图或复制结果。</li><li>在闲鱼搜店铺「北美洲倒立的秋葵」或小红书私信，发：项目名+你的原始材料。</li><li>确认档位、交付时间和修改次数后再下单；急单先问档期。</li></ol><h2>常见问题</h2><p><b>带娃/带父母能做吗？</b>能，节奏放慢、少换酒店、备选室内点都写进去。</p><p><b>多久交付？</b>48小时内，出发前3天内的急单先问档期。</p></div></div><script>function dl(n,t){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=n;a.click()}async function cp(t){try{await navigator.clipboard.writeText(t);alert('已复制')}catch(e){alert('复制失败，请长按输出区手动复制')}}function v(id){return document.getElementById(id).value.trim()}
+function demo(){dest.value='成都4天';budget.value='人均3000，不含大交通';pref.value='爱吃辣、想看熊猫、不想早起、必去都江堰'}
+function gen(){let d=v('dest'),w=v('who'),b=v('budget'),p=v('pref');if(!d||!p){err.textContent='请先填目的地天数和喜好必去';return}err.textContent='';
+let days=parseInt((d.match(/(\d+)\s*天/)||[])[1]||3);
+let rows=[];for(let i=1;i<=days;i++){rows.push(`Day ${i}：${i==1?'抵达+入住+住处周边觅食，不排远景点，早点休息':i==days?'睡到自然醒+伴手礼+返程，预留去机场/车站的时间':'上午1个核心景点（早去避人流）→午饭就近吃招牌→下午1个轻松点→晚上夜市/夜景'}（待补充：按你的必去清单逐日落位）`)}
+out.innerText=`【${d}】${w}行程骨架（免费版）
+预算：${b||'待补充'}；喜好必去：${p}
+
+一、逐日骨架（每天最多2个核心点，留白比塞满更重要）
+${rows.join('\n')}
+
+二、住宿选址原则
+住交通枢纽/地铁口步行10分钟内，${w=='带娃家庭'||w=='带父母'?'优先电梯房、近医院和超市，少换酒店':w=='情侣'?'可住老城/江边，晚上能步行逛吃':'选青旅/连锁都行，安全和交通优先'}。换酒店不超过1次。
+
+三、预算拆分（按${b||'总预算'}倒推）
+住宿35% / 吃喝25% / 门票体验20% / 市内交通10% / 机动10%。先锁大交通和住宿，门票提前看官方渠道是否需预约。
+
+四、避坑清单
+□ 热门景点是否需实名预约（提前查官方公众号，不买黄牛票）
+□ 天气与穿衣、雨天备选室内点 □ 返程日不排远景点
+□ 餐厅先看近3个月评价，避开景区门口第一排
+□ 证件、充电宝、常用药随身不托运
+
+人工定制版含：逐日精确到时段的行程表+住宿区域建议+餐厅清单+预算表+预约提醒，含1次改期调整。档位见页首，私信发「攻略+${d}」。价格和开放情况以出发前官方信息为准，我们会标注核对日期。`}
+</script></body></html>

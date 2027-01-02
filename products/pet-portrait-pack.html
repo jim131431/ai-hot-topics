@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>宠物画像定制包</title><meta name="description" content="宠物画像定制 猫狗画像 头像壁纸 纪念画像"><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#f6f7fb;color:#17203a;line-height:1.65}.w{max-width:940px;margin:auto;padding:18px 16px 70px}.hero{padding:34px 24px;border-radius:24px;background:linear-gradient(135deg,#0f766e,#123a8f 60%,#6d28d9);color:#fff}h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:10px 0}.card{background:#fff;border:1px solid #e2e6f2;border-radius:20px;padding:20px;margin-top:18px;box-shadow:0 4px 20px #17203a0d}label{font-weight:700;display:block;margin:14px 0 6px}input,select,textarea{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid #cbd3e6;background:#fff;color:#17203a}textarea{min-height:110px}button{background:#f59e0b;color:#111;border:0;padding:13px 20px;border-radius:999px;font-weight:800;font-size:16px;cursor:pointer;margin:14px 8px 0 0}button.ghost{background:#e8ecf7;color:#17203a}pre{white-space:pre-wrap;background:#0f1730;color:#eef2ff;border-radius:14px;padding:16px;min-height:160px;overflow:auto}.price{display:flex;gap:10px;flex-wrap:wrap}.price div{flex:1;min-width:170px;background:#ffffff22;padding:14px;border-radius:14px}.tag{display:inline-block;background:#fff3;color:#fff;padding:3px 10px;border-radius:999px;font-size:13px}small{opacity:.88}.err{color:#b91c1c;font-weight:700}</style></head><body><div class="w"><div class="hero"><span class="tag">原创工具 · 免费试用 · 代做服务承接</span><h1>宠物画像定制包</h1><p>2027-01-02闲鱼实查：宠物画像定制帖最高869人想要，标价¥8.8-198、无¥1引流，价格带真实。先免费定风格方案、看小样，确认像再出高清大图。</p><div class="price"><div><b>免费</b><br>风格方案+选图清单</div><div><b>¥39</b><br>头像/壁纸单张</div><div><b>¥79</b><br>高清打印版</div><div><b>¥129</b><br>双宠/全家福版</div></div><p><small>说明：在线生成为免费体验版；人工服务通过闲鱼或小红书私信咨询确认后下单，页面本身不收款。先看免费样稿，满意再下单，不满意不用付。</small></p></div><div class="card"><h2>免费生成：宠物画像风格方案 + 拍照选图清单</h2>
+<label>宠物种类 / 名字</label><input id="pet" placeholder="例：橘猫团团 / 柯基豆豆 / 边牧阿布">
+<label>性格 / 标志性特征</label><textarea id="feat" placeholder="例：傲娇，左耳有黑斑，爱趴窗台，眼睛是绿色的"></textarea>
+<label>想要的风格</label><select id="style"><option>治愈水彩</option><option>复古油画贵族风</option><option>日系动漫</option><option>极简线条</option><option>节日主题（生日/圣诞）</option></select>
+<label>用途</label><select id="use"><option>头像/壁纸</option><option>打印装框送人</option><option>纪念（已离世的宝贝）</option></select>
+<button onclick="gen()">生成风格方案</button><button class="ghost" onclick="demo()">填入示例</button></div><div class="card"><h2>生成结果</h2><p class="err" id="err"></p><pre id="out">填好上面信息，点生成按钮，这里会出现可直接复制使用的成品。</pre><button class="ghost" onclick="cp(document.getElementById('out').innerText)">复制结果</button><button class="ghost" onclick="dl('宠物画像定制包.txt',document.getElementById('out').innerText)">下载TXT</button></div><div class="card"><h2>怎么下单</h2><ol><li>先用免费版生成一版，截图或复制结果。</li><li>在闲鱼搜店铺「北美洲倒立的秋葵」或小红书私信，发：项目名+你的原始材料。</li><li>确认档位、交付时间和修改次数后再下单；急单先问档期。</li></ol><h2>常见问题</h2><p><b>不像怎么办？</b>先看小样，不像先改特征再出大图，含1次小改。</p><p><b>多久交付？</b>小样24小时内，确认后当天出高清图。</p></div></div><script>function dl(n,t){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=n;a.click()}async function cp(t){try{await navigator.clipboard.writeText(t);alert('已复制')}catch(e){alert('复制失败，请长按输出区手动复制')}}function v(id){return document.getElementById(id).value.trim()}
+function demo(){pet.value='橘猫团团';feat.value='傲娇，左耳有黑斑，爱趴窗台，眼睛是绿色的';style.value='治愈水彩'}
+function gen(){let p=v('pet'),f=v('feat'),s=v('style'),u=v('use');if(!p||!f){err.textContent='请先填宠物和特征';return}err.textContent='';
+out.innerText=`【${p}】宠物画像方案（免费版）
+风格：${s}；用途：${u}；特征锚点：${f}
+
+一、画面方案（我们按这个出图，你先确认方向）
+主体：${p}正脸/四分之三侧脸，保留全部标志特征——${f}（这些一处都不能改）
+构图：${u=='打印装框送人'?'竖版3:4，留白边方便装框，背景干净':u=='纪念（已离世的宝贝）'?'柔和光线、安静背景，氛围温暖克制，不煽情':'方形1:1居中，脸部占画面60%，小尺寸也看得清'}
+配色：按${s}走，背景不抢主体；名字「${p}」可加在角落小字（要不要加私信确认）
+
+二、选图清单（发这3张，出图最像）
+1. 正脸清晰照：光线好、眼睛睁开、没被遮挡（最重要）
+2. 全身/侧面照：看清毛色分布和体型
+3. 标志特征特写：如黑斑、异瞳、缺耳尖等
+避开：糊图、逆光、美颜滤镜、只露半张脸。
+
+三、交付与修改
+先出小样确认像不像→确认后出高清大图（可打印）。含1次小改（背景/配色/加字）；换风格重做算新单，提前说清。
+
+私信发「画像+${p}」并附3张照片，先看免费小样方向，满意再下单。纪念单我们会更仔细核对特征，请放心交代。`}
+</script></body></html>

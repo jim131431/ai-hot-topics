@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>英语口语陪练包</title><meta name="description" content="英语口语陪练 雅思口语 外企面试口语 纠错"><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#f6f7fb;color:#17203a;line-height:1.65}.w{max-width:940px;margin:auto;padding:18px 16px 70px}.hero{padding:34px 24px;border-radius:24px;background:linear-gradient(135deg,#0f766e,#123a8f 60%,#6d28d9);color:#fff}h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:10px 0}.card{background:#fff;border:1px solid #e2e6f2;border-radius:20px;padding:20px;margin-top:18px;box-shadow:0 4px 20px #17203a0d}label{font-weight:700;display:block;margin:14px 0 6px}input,select,textarea{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid #cbd3e6;background:#fff;color:#17203a}textarea{min-height:110px}button{background:#f59e0b;color:#111;border:0;padding:13px 20px;border-radius:999px;font-weight:800;font-size:16px;cursor:pointer;margin:14px 8px 0 0}button.ghost{background:#e8ecf7;color:#17203a}pre{white-space:pre-wrap;background:#0f1730;color:#eef2ff;border-radius:14px;padding:16px;min-height:160px;overflow:auto}.price{display:flex;gap:10px;flex-wrap:wrap}.price div{flex:1;min-width:170px;background:#ffffff22;padding:14px;border-radius:14px}.tag{display:inline-block;background:#fff3;color:#fff;padding:3px 10px;border-radius:999px;font-size:13px}small{opacity:.88}.err{color:#b91c1c;font-weight:700}</style></head><body><div class="w"><div class="hero"><span class="tag">原创工具 · 免费试用 · 代做服务承接</span><h1>英语口语陪练包</h1><p>2027-01-02闲鱼实查：英语口语陪练帖最高3,775人想要，为今日12类最高，标价¥3.9-30多为低价引流。我们卖结果不卖课时：免费先出计划和题，人工逐句纠错明码标价。</p><div class="price"><div><b>免费</b><br>陪练计划+高频题</div><div><b>¥49</b><br>单次纠错+练习单</div><div><b>¥129</b><br>7天陪练（每日批改）</div><div><b>¥249</b><br>考前/面试冲刺包</div></div><p><small>说明：在线生成为免费体验版；人工服务通过闲鱼或小红书私信咨询确认后下单，页面本身不收款。先看免费样稿，满意再下单，不满意不用付。</small></p></div><div class="card"><h2>免费生成：口语陪练计划 + 场景对话 + 纠错清单</h2>
+<label>你的场景</label><select id="scene"><option>雅思口语</option><option>外企面试</option><option>日常旅行</option><option>职场会议</option><option>留学课堂</option></select>
+<label>当前水平 / 目标</label><input id="level" placeholder="例：四级水平，想雅思口语6.5，2个月后考">
+<label>每天能练多久</label><select id="mins"><option>15分钟</option><option selected>30分钟</option><option>60分钟</option></select>
+<label>最卡的地方</label><textarea id="pain" placeholder="例：一开口就卡，词到嘴边说不出来，怕语法错"></textarea>
+<button onclick="gen()">生成陪练包</button><button class="ghost" onclick="demo()">填入示例</button></div><div class="card"><h2>生成结果</h2><p class="err" id="err"></p><pre id="out">填好上面信息，点生成按钮，这里会出现可直接复制使用的成品。</pre><button class="ghost" onclick="cp(document.getElementById('out').innerText)">复制结果</button><button class="ghost" onclick="dl('英语口语陪练包.txt',document.getElementById('out').innerText)">下载TXT</button></div><div class="card"><h2>怎么下单</h2><ol><li>先用免费版生成一版，截图或复制结果。</li><li>在闲鱼搜店铺「北美洲倒立的秋葵」或小红书私信，发：项目名+你的原始材料。</li><li>确认档位、交付时间和修改次数后再下单；急单先问档期。</li></ol><h2>常见问题</h2><p><b>发音很差能练吗？</b>能，先改影响听懂的音，不追求口音完美。</p><p><b>怎么交付？</b>你发录音或文字稿，我们回纠错版+参考说法+练习单，24小时内。</p></div></div><script>function dl(n,t){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=n;a.click()}async function cp(t){try{await navigator.clipboard.writeText(t);alert('已复制')}catch(e){alert('复制失败，请长按输出区手动复制')}}function v(id){return document.getElementById(id).value.trim()}
+function demo(){scene.value='雅思口语';level.value='四级水平，想雅思口语6.5，2个月后考';pain.value='一开口就卡，词到嘴边说不出来，怕语法错'}
+function gen(){let s=v('scene'),l=v('level'),m=v('mins'),p=v('pain');if(!l||!p){err.textContent='请先填水平目标和最卡的地方';return}err.textContent='';
+let bank={'雅思口语':['Describe a place you want to visit again.','Do you prefer studying alone or with others? Why?','Tell me about a skill you learned recently.'],'外企面试':['Tell me about yourself in 90 seconds.','Describe a difficult project and your role.','Why do you want this role?'],'日常旅行':['Could you recommend a local restaurant?','I need to change my booking, please.','How do I get to the station from here?'],'职场会议':['Let me walk you through the timeline.','What is the main risk this week?','I agree, with one concern about cost.'],'留学课堂':['Could you clarify the assignment deadline?','In my view, the evidence suggests...','I would like to build on that point.']};
+out.innerText=`【${s}】口语陪练包（免费版）
+你的情况：${l}；每天${m}；卡点：${p}
+
+一、每日${m}练法（录音，不默读）
+热身20%：跟读1段30秒音频，模仿停顿和重音
+主练60%：抽1题限时答，录音→听卡顿处→只改3个错误→重录
+复盘20%：把今天卡住的5个词写成自己的句子，明天先复习
+
+二、${s}高频题（先答完再看思路）
+${bank[s].map((q,i)=>`${i+1}. ${q}`).join('\n')}
+答题结构：直接回答→给1个具体例子→补一句感受/结果。不要背范文，例子换成你自己的。
+
+三、针对你的卡点
+「${p}」——先允许说错：流利度优先于完美语法；卡住时用填充句争取时间：Let me think... / What I mean is...
+每句只表达一个意思，短句连着说，比憋长句更像真人。
+
+四、7天安排
+第1-2天：自我介绍+日常题，练到不看稿
+第3-4天：${s}专项题，每天3题录音对比
+第5-6天：模拟追问，练听懂问题再答
+第7天：全程模拟1次，标出3个最该改的错误
+
+人工陪练版含：按你的目标出题+逐句纠错（发音/语法/用词）+参考说法+下次练习单。档位见页首，私信发「口语+${s}」并附一段1分钟录音或文字稿。`}
+</script></body></html>
